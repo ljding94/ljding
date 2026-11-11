@@ -1,0 +1,109 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{array, xcolor, lipsum, bibentry}
+\usepackage[left=0.4in, right=0.4in, top=0.4in, bottom=0.4in]{geometry} % margins
+\usepackage{enumitem}
+\usepackage{longtable}
+\usepackage{etaremune}
+\usepackage{hyperref}
+\usepackage{comment}
+\usepackage{natbib}
+\usepackage{multirow}
+
+
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{titlesec}
+
+\hypersetup{
+    colorlinks=true,
+    urlcolor=blue,
+    linkcolor=blue,
+    citecolor=blue
+}
+
+%\usepackage{bibentry}
+%\usepackage{sectsty}
+%\sectionfont{\fontsize{10}{12}\selectfont}
+
+%\setlist{nosep} % or \setlist{noitemsep} to leave space around whole list
+\setlist[itemize]{noitemsep, leftmargin=*, label={}} %, topsep=0pt, partopsep=0pt, parsep=0pt, botsep=10pt}
+\setlength\parindent{0pt}
+
+% --- titlesec spacing (compact section headings) ---
+% Format: \titlespacing*{command}{left}{before-sep}{after-sep}
+\titlespacing*{\section}{0pt}{0.6ex plus .2ex minus .2ex}{0.3ex plus .2ex}
+\titlespacing*{\subsection}{0pt}{0.6ex plus .2ex minus .2ex}{0.2ex plus .2ex}
+
+
+\begin{document}
+%\pagestyle{headings}
+\pagestyle{empty}
+%\markright{\textbf{Resume} Prepared \today}
+%\section*{Lijie Ding}
+\noindent\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} l r}
+\multirow{2}{*}{{\Huge\textbf{Lijie Ding}}} & \textbf{Contact}: (401)-410-4049, ljding.jobs@gmail.com\\
+ & \textbf{For more}: \href{https://github.com/ljding94}{Github}, \href{https://www.linkedin.com/in/lijie-ding-305b04171/}{LinkedIn}, \href{https://scholar.google.com/citations?user=i-U0wBsAAAAJ&hl=en&oi=ao}{Google Scholar}, \href{https://ljding94.github.io/file/cv_resume/cv_lding.pdf}{CV}\\
+\end{tabular*}
+
+
+% SKILLS
+\section*{Skills}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{AI/ML:} Agentic AI, Large Language Models (LLMs), RAG, Physics-informed Machine Learning, Deep Learning, Bayesian inference, CNNs, VAEs, Gaussian Processes
+    \item \textbf{AI Frameworks:} PyTorch, CrewAI, Agent SDK, MCP, scikit-learn, Claude Code, OpenCode
+    \item \textbf{Scientific Computing:} Monte Carlo (MC), Molecular Dynamics (MD), LAMMPS, HOOMD-blue, HPC, Slurm
+    \item \textbf{Programming:} Python, C/C++, NumPy, Pandas, SQL, Git
+\end{itemize}
+
+% EXPERIENCE
+\section*{Experience}
+\textbf{Oak Ridge National Laboratory (ORNL)} \hfill Oak Ridge, TN \\
+\textit{Postdoctoral Research Associate} \hfill May 2024 -- Present
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Agentic AI for Science:} Built multi-agent systems (ColPackAgent, ToPolyAgent, SasAgent) to orchestrate complex scientific workflows such as small-angle scattering data analysis, MD, and MC simulations end-to-end from natural-language prompts, with no coding or simulation expertise required.
+    %Engineered multi-agent systems (CrewAI, Agent SDK, and Agent Skills) and applied RAG to orchestrate complex scientific workflows such as SAS data analysis, MD (LAMMPS), and MC (HOOMD-blue) simulations.
+
+    \item \textbf{LLM Application:} Architected an LLM-driven proposal review pipeline using pairwise preference and AI-as-a-judge, achieving 800$\times$ cost reduction while maintaining review performance for ORNL SNS, validated on 2,618 historical proposals over 15 years.
+
+    \item \textbf{AI for Characterization:} Developed and trained physics-informed ML/DL models in PyTorch (e.g., Gaussian process regression, Bayesian inference, VAEs, CNNs) to extract hidden information from SAS, applied to colloids, polymers, lamellae, and polydisperse systems, yielding 12 journal publications (7 first-author).
+
+    \item \textbf{Scientific Computing:} Developed MD/MC simulations on HPC clusters (Slurm) using C++, Python, LAMMPS, and HOOMD-blue for colloids, polymers, active fluid and rheology systems.
+\end{itemize}
+
+\textbf{Goldman Sachs} \hfill New York, NY \\
+\textit{Quantitative Strategist, Vice President (Jan24--May24), Associate (Jun22--Dec23)} \hfill Jun 2022 -- May 2024
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Model Development:} Owned the full lifecycle development of production valuation models, ensuring high reliability and performance for interest rate (IR) derivative pricing. Executed the SOFR transition for IR products ahead of the Jun 2023 cessation deadline, and conducted statistical validation for pricing.
+
+    \item \textbf{Large-Scale Attribution Analysis:} Built analysis pipelines to explain price variance vs. market consensus and decompose moves into key risk factors for multi-billion-dollar inventory of IR instruments, used by desk strategists and trader to investigate pricing moves.
+\end{itemize}
+
+
+\textbf{Brown University} \hfill Providence, RI \\
+\textit{Ph.D. Research Assistant} \hfill Sep 2017 -- Jun 2022
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Scientific Computing:} Developed high-performance MC simulations for colloidal membranes in C++. Performed mathematical modeling and numerical studies in Python.
+    \item \textbf{Scientific Data Analysis:} Developed OpenCV-based image analysis tools for DNA Brownian motion and performed time series analysis.
+\end{itemize}
+
+
+% SELECTED PUBLICATIONS
+%\section*{Publications \small{(25 Journal Articles, 1 Conference Proceeding, 5 Preprints)}}
+\section*{Publications \normalsize{(30 Journal Articles, 1 Conference Proceeding, 4 Preprints)}}
+\bibliographystyle{plainnat}
+\nobibliography{publication}
+\begin{itemize}[leftmargin=*, label={}]
+    \item \textbf{Lijie Ding} et al., ``{ColPackAgent}: Agent-Skill-Guided Hard-Particle Monte Carlo Workflows for Colloidal Packing,'' \textit{Digital Discovery} \textbf{5}, 1--10 (2026). \href{https://doi.org/10.1039/D5DD00470A}{10.1039/D5DD00470A}
+    \item \textbf{Lijie Ding} et al., ``Machine Learning-Assisted Profiling of a Kinked Ladder Polymer Structure using Scattering,'' \textit{Digital Discovery} \textbf{4}, 1570--1577 (2025). DOI: \href{https://doi.org/10.1039/D5DD00051C}{10.1039/D5DD00051C}
+    \item H. Du, J. Su, J. Li, \textbf{Lijie Ding}, et al., ``Which {LLM} Multi-Agent Protocol to Choose?,'' \textit{Proceedings of the International Conference on Machine Learning (ICML)} (2026). \href{https://openreview.net/forum?id=GZRiXE2zBe}{GZRiXE2zBe}
+    \item \textbf{More:} full list can be found at \href{https://scholar.google.com/citations?user=i-U0wBsAAAAJ&hl=en&oi=ao}{Google Scholar}, or \href{https://ljding94.github.io/file/cv_resume/cv_lding.pdf}{CV}
+\end{itemize}
+
+% EDUCATION
+\section*{Education}
+\textbf{Brown University} \hfill Providence, RI \\
+Ph.D. in Physics (Dissertation: Chiral Liquid Crystals on Deformable Surfaces) \hfill 2017 -- 2022 \\
+\textbf{University of Science and Technology of China (USTC)} \hfill Hefei, China \\
+B.Sc. in Applied Physics \hfill 2013 -- 2017
+
+\end{document}

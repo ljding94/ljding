@@ -3,3 +3,13 @@ node_modules/
 .vscode/
 .idea/
 *.log
+
+# Generated CV and résumé build files; keep sources and published PDFs.
+file/cv_resume/*.aux
+file/cv_resume/*.bbl
+file/cv_resume/*.bcf
+file/cv_resume/*.blg
+file/cv_resume/*.fdb_latexmk
+file/cv_resume/*.fls
+file/cv_resume/*.out
+file/cv_resume/*.run.xml

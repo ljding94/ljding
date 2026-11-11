@@ -1,15 +1,18 @@
 # ljding.app
 
-Homepage for [ljding.app](https://ljding.app) — a landing page that lists my apps hosted as subdomains.
+Minimal import of [Lijie Ding's original homepage](https://github.com/ljding94/ljding94.github.io), based on commit `f1d18cfce4185e9ca2ca77057d9e1165c7f49fc2`.
 
-## Apps
+## Files
 
-| App | Live | Source |
-| --- | --- | --- |
-| STL2SAS | [stl2sas.ljding.app](https://stl2sas.ljding.app/) | [ljding94/STL2SAS](https://github.com/ljding94/STL2SAS) |
-| Learn Some AI | [learn.ljding.app](https://learn.ljding.app) | [znding04/learn-some-ai](https://github.com/znding04/learn-some-ai) |
-| Play Arcade Games | [arcade.ljding.app](https://arcade.ljding.app) | [znding04/play-arcade-games](https://github.com/znding04/play-arcade-games) |
-| Who To Hang With | [hangwith.ljding.app](https://hangwith.ljding.app/#/) | [znding04/who-to-hang-with](https://github.com/znding04/who-to-hang-with) |
+- `index.html` — homepage content, personal links, all seven original app links with descriptions and GitHub sources, and CDN imports.
+- `style.css` — small layout and tagline styles; navigation wraps on narrow screens.
+- `file/cv_resume/` — current CV and résumé PDFs, LaTeX sources, bibliography, headshot, and original build script.
+
+The original Darkly theme is imported from Bootswatch 4.4.1 on jsDelivr. The original typewriter script (by Vipul Mirajkar) is imported from the old repository through jsDelivr, pinned to the source commit. Both imports use integrity hashes. An internet connection is needed for the theme, its Google font, and the animation; the first topic remains visible without JavaScript.
+
+The CV links to `file/cv_resume/cv_lding.pdf` in this project. The résumé is available at `file/cv_resume/resume_lding.pdf`. These files are deployed with the website; replace the PDFs here when updating them. Editing the LaTeX sources alone does not rebuild the PDFs during deployment. Future changes in the old repository are not automatically imported.
+
+Archived résumés, LaTeX build artifacts, system files, notes, vendored libraries, source maps, package dependencies, and website build tools are omitted. The old page's missing `custom.css` reference and unused Bootstrap JavaScript are omitted.
 
 ## Local preview
 
@@ -17,8 +20,8 @@ Homepage for [ljding.app](https://ljding.app) — a landing page that lists my a
 python3 -m http.server 8000
 ```
 
-Then open <http://localhost:8000>.
+Open [localhost:8000](http://localhost:8000).
 
 ## Deployment
 
-Static site — deployable via GitHub Pages, Cloudflare Pages, Vercel, or any static host. To serve at the root domain `ljding.app`, point the apex DNS to the host and configure the custom domain.
+Serve this directory with any static host; no build step is required.
