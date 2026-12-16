@@ -13,3 +13,24 @@ file/cv_resume/*.fdb_latexmk
 file/cv_resume/*.fls
 file/cv_resume/*.out
 file/cv_resume/*.run.xml
+
+# Publish canonical publication PDFs, not duplicate imports or LaTeX build output.
+file/publications/*
+!file/publications/publication.bib
+!file/publications/pdf/
+!file/publications/conference_abstract_pages/
+file/publications/pdf/*
+!file/publications/pdf/journal_articles/
+!file/publications/pdf/preprints/
+!file/publications/pdf/conference_proceedings/
+!file/publications/pdf/ding2026neutron.pdf
+
+# Keep reproducible content tools and provenance; omit visual review artifacts.
+work/*
+!work/build-publications.py
+!work/build-publication-page.mjs
+!work/geography-notes.md
+
+# The geographic renderer replaces the earlier Three.js draft.
+vendor/three.module.min.js
+vendor/THREE-LICENSE.txt

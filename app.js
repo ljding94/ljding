@@ -1,0 +1,245 @@
+import { journeyStops as stops, projects } from './content.js?v=research-1';
+import { publications } from './publications.js?v=research-1';
+import { publicationStages, publicationCard, publicationGroups, stageCatalog } from './publication-view.js?v=research-1';
+
+const $ = selector => document.querySelector(selector);
+const icon = name => `<svg class="icon" aria-hidden="true"><use href="#i-${name}"/></svg>`;
+const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+const external = (url, label, className = 'text-link') => `<a class="${className}" href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(label)}${icon('external')}</a>`;
+const motionQuery = matchMedia('(prefers-reduced-motion: reduce)');
+let reducedMotion = motionQuery.matches;
+let map = null;
+let activeIndex = -1;
+let frame = null;
+let anchors = [];
+let holds = [];
+let returnFocus = null;
+let modalReturnHash = '#intro';
+let closingFromNavigation = false;
+let userNavigated = false;
+const initialDestination = location.hash.slice(1);
+for (const eventName of ['wheel', 'touchstart', 'pointerdown', 'keydown']) {
+  window.addEventListener(eventName, () => { userNavigated = true; }, { once: true, passive: true });
+}
+const dialog = $('#story-dialog');
+const modalIDs = new Set(['research', 'research-ustc', 'research-brown', 'research-ornl', 'projects', 'about']);
+const stopIndex = new Map(stops.map((stop, i) => [stop.id, i]));
+
+function projectEntry(project) {
+  return `<article class="project-entry"><span class="project-symbol">${icon(project.icon)}</span><div><div class="project-top"><a class="project-name" href="${project.url}" target="_blank" rel="noopener noreferrer">${escapeHTML(project.name)}</a><span class="project-category">${escapeHTML(project.category)}</span></div><p class="project-description">${escapeHTML(project.description)}</p><div class="project-links">${external(project.url, 'Explore', '')}${external(project.source, 'Source', '')}</div></div></article>`;
+}
+function inlineWork(stop) {
+  const stagePapers = publications.filter(paper => paper.stage === stop.id);
+  const selectedProjects = (stop.projects || []).map(id => projects.find(p => p.id === id)).filter(Boolean);
+  const facts = stop.facts?.length ? `<ul class="step-facts">${stop.facts.map(f => `<li>${escapeHTML(f)}</li>`).join('')}</ul>` : '';
+  let research = '';
+  if (stagePapers.length) {
+    const highlightIds = new Set(['ding2026sasagent', 'ding2026topolyagent', 'ding2026colpack']);
+    const visible = stop.id === 'ornl' ? stagePapers.filter(paper => highlightIds.has(paper.id)) : [...stagePapers].sort((a,b) => Number(b.year)-Number(a.year));
+    const other = stagePapers.filter(paper => !visible.includes(paper));
+    research = `<section class="stage-research" aria-label="${escapeHTML(stop.label)} publications"><h3 class="stage-research-heading">Research & publications <span>${stagePapers.length}</span></h3>${visible.map(publicationCard).join('')}${other.length ? `<details class="more-publications"><summary>${other.length} more works · full list</summary><div class="remaining-publications">${publicationGroups(other)}</div></details>` : ''}</section>`;
+  }
+  const apps = selectedProjects.length ? `<div class="inline-work">${selectedProjects.map(p => `<a class="inline-work-link" href="${p.url}" target="_blank" rel="noopener noreferrer"><span class="work-type">${escapeHTML(p.category)}</span><span class="work-name">${escapeHTML(p.name)}</span>${icon('external')}</a>`).join('')}</div>` : '';
+  return facts + research + apps;
+}
+function actions(stop) {
+  if (stop.id === 'ustc') return '<button class="text-link" data-open="research-ustc">USTC publication list '+icon('arrow')+'</button>'+external('./file/cv_resume/cv_lding.pdf', 'The full CV');
+  if (stop.id === 'brown') return '<button class="text-link" data-open="research-brown">Brown publication list '+icon('arrow')+'</button>';
+  if (stop.id === 'ornl') return '<button class="text-link" data-open="research-ornl">All research & publications '+icon('arrow')+'</button>';
+  if (stop.id === 'playground') return '<button class="text-link" data-open="projects">All 8 experiments '+icon('arrow')+'</button>'+external('https://www.youtube.com/@ljding0','Find me on YouTube');
+  if (stop.id === 'horizon') return '<button class="primary-button" data-open="projects">Explore what I make '+icon('arrow')+'</button><button class="text-link" data-jump="intro">Back to the beginning '+icon('compass')+'</button>';
+  return '';
+}
+function renderStep(stop, i) {
+  if (stop.type === 'intro') return `<section class="journey-step step-hero" id="${stop.id}" data-id="${stop.id}" data-index="${i}" aria-labelledby="title-${stop.id}"><div class="story-card hero-card"><p class="hero-kicker"><span class="little-star">✳</span> THE GEOGRAPHY OF A LIFE</p><h1 class="hero-title" id="title-${stop.id}">A life of<br><em>curiosity.</em></h1><p class="hero-description">Physics, code, and the occasional detour.<br>I’m Lijie. This is a journey through the places<br class="desktop-break"> and questions that have shaped my life.</p><div class="hero-actions"><button class="primary-button" data-jump="hefei">Follow the journey ${icon('arrow')}</button><a class="text-link" href="#ornl" data-jump="ornl">What I’m doing now ${icon('external')}</a></div><p class="handwritten">be useful &amp; interesting.</p><a class="scroll-cue" href="#hefei" data-jump="hefei"><span class="scroll-mouse"></span><span>SCROLL TO TRAVEL</span>${icon('arrow')}</a></div></section>`;
+  const travel = stop.type === 'travel';
+  const endpoints = stop.id === 'flight' ? ['Hefei', 'Providence'] : stop.id === 'drive-nyc' ? ['Providence', 'Goldman Sachs, NYC'] : ['Goldman Sachs, NYC', 'Oak Ridge National Laboratory'];
+  return `<section class="journey-step ${travel ? 'step-travel' : ''} ${stop.type === 'outro' ? 'step-outro' : ''} step-${stop.id}" id="${stop.id}" data-id="${stop.id}" data-index="${i}" aria-labelledby="title-${stop.id}"><div class="story-card"><p class="step-eyebrow"><span class="step-number">${String(i).padStart(2, '0')} / ${String(stops.length - 1).padStart(2, '0')}</span><span>${escapeHTML((stop.eyebrow || stop.type).replace(/^\d+\s*\/\s*/, ''))}</span></p><p class="step-location">${icon('pin')}<span>${escapeHTML(stop.label)}</span><span class="step-date">${escapeHTML(stop.date)}</span></p><h2 class="step-title" id="title-${stop.id}">${escapeHTML(stop.title)}</h2>${travel ? `<div class="travel-route"><span>${endpoints[0]}</span><span class="travel-line">${icon(stop.id === 'flight' ? 'plane' : 'car')}</span><span>${endpoints[1]}</span></div>` : ''}<p class="step-copy">${escapeHTML(stop.body)}</p>${stop.secondary ? `<p class="step-secondary">${escapeHTML(stop.secondary)}</p>` : ''}<div class="step-details">${inlineWork(stop)}</div>${stop.locationNote ? `<p class="location-note">${icon('pin')}${escapeHTML(stop.locationNote)}</p>` : ''}${travel && stop.route?.caption ? `<p class="route-note">${escapeHTML(stop.route.caption)}</p>` : ''}<div class="step-actions">${actions(stop)}</div></div></section>`;
+}
+$('#journey-steps').innerHTML = stops.map(renderStep).join('');
+const sections = [...document.querySelectorAll('.journey-step')];
+const navStops = ['intro', 'hefei', 'ustc', 'brown', 'finance', 'ornl', 'playground', 'horizon'];
+$('#chapter-nav').innerHTML = navStops.map(id => {
+  const stop = stops[stopIndex.get(id)];
+  return `<li><a class="chapter-dot" href="#${id}" data-jump="${id}" aria-label="${escapeHTML(stop.label)}"><span class="chapter-dot-marker"></span><span class="chapter-dot-label">${escapeHTML(stop.label)}</span></a></li>`;
+}).join('');
+const progressBar = $('#journey-progress');
+progressBar.setAttribute('role', 'progressbar');
+progressBar.setAttribute('aria-label', 'Journey progress');
+progressBar.setAttribute('aria-valuemin', '0');
+progressBar.setAttribute('aria-valuemax', '100');
+
+function measure() {
+  const mobile = innerWidth <= 760;
+  const measurements = sections.map(section => {
+    const top = section.getBoundingClientRect().top + scrollY;
+    const card = section.querySelector('.story-card');
+    const cardTop = card.getBoundingClientRect().top + scrollY;
+    const arrive = Math.max(0, Math.min(top + section.offsetHeight * .45 - innerHeight * .48, cardTop - innerHeight * (mobile ? .55 : .22)));
+    const hold = Math.max(arrive, cardTop + card.offsetHeight - innerHeight * (mobile ? .75 : .68));
+    return { arrive, hold };
+  });
+  anchors = measurements.map(item => item.arrive);
+  holds = measurements.map(item => item.hold);
+  sections.forEach((section, i) => {
+    section.dataset.scrollStart = anchors[i];
+    section.dataset.scrollEnd = holds[i];
+  });
+  schedule();
+}
+function coordinatesText(coords) {
+  if (!coords) return '';
+  return `${Math.abs(coords[1]).toFixed(2)}° ${coords[1] >= 0 ? 'N' : 'S'}  /  ${Math.abs(coords[0]).toFixed(2)}° ${coords[0] >= 0 ? 'E' : 'W'}`;
+}
+function updateJourney() {
+  frame = null;
+  if (!anchors.length) return;
+  const y = scrollY;
+  let from = 0;
+  while (from < anchors.length - 1 && y >= anchors[from + 1]) from++;
+  const next = Math.min(from + 1, stops.length - 1);
+  const t = next === from ? 0 : Math.max(0, Math.min(1, (y - holds[from]) / Math.max(1, anchors[next] - holds[from])));
+  const position = Math.min(stops.length - 1, from + t);
+  const index = Math.min(stops.length - 1, Math.round(position));
+  const stop = stops[index];
+  const ratio = position / (stops.length - 1);
+  progressBar.style.width = `${ratio * 100}%`;
+  progressBar.setAttribute('aria-valuenow', String(Math.round(ratio * 100)));
+  document.documentElement.style.setProperty('--journey-progress', ratio);
+  if (index !== activeIndex) {
+    activeIndex = index;
+    document.body.dataset.scene = stop.id;
+    document.body.dataset.mode = stop.type;
+    sections.forEach((section, n) => {
+      section.classList.toggle('is-active', n === index);
+      section.classList.toggle('is-past', n < index);
+    });
+    const navIndex = [...navStops].reverse().find(id => stopIndex.get(id) <= index) || 'intro';
+    document.querySelectorAll('#chapter-nav [data-jump]').forEach(link => {
+      if (link.dataset.jump === navIndex) link.setAttribute('aria-current', 'step'); else link.removeAttribute('aria-current');
+    });
+    $('#location-label').textContent = stop.label;
+    $('#coordinates-label').textContent = coordinatesText(stop.coords);
+    $('#travel-label').textContent = stop.type === 'travel' ? (stop.route?.mode === 'flight' ? 'ACROSS THE WORLD' : 'ON THE ROAD') : stop.id === 'intro' ? 'A STORY TOLD IN PLACES' : stop.date;
+    if ($('#current-stop-label')) $('#current-stop-label').textContent = `${String(index).padStart(2, '0')} / ${String(stops.length - 1).padStart(2, '0')}`;
+  }
+  map?.setProgress(reducedMotion ? index : position, { reducedMotion });
+}
+function schedule() { if (frame === null) frame = requestAnimationFrame(updateJourney); }
+window.addEventListener('scroll', schedule, { passive: true });
+window.addEventListener('resize', measure, { passive: true });
+new ResizeObserver(measure).observe($('#journey-steps'));
+document.fonts?.ready.then(() => {
+  measure();
+  if (!userNavigated && stopIndex.has(initialDestination) && location.hash === '#' + initialDestination) {
+    jumpTo(initialDestination, { updateHash: false, instant: true, focus: false });
+  }
+});
+measure();
+function jumpTo(id, { updateHash = true, instant = false, focus = true } = {}) {
+  const i = stopIndex.get(id);
+  if (i === undefined) return;
+  if (dialog.open) { closingFromNavigation = true; dialog.close(); }
+  measure();
+  if (updateHash && location.hash !== `#${id}`) history.pushState(null, '', `#${id}`);
+  window.scrollTo({ top: anchors[i], behavior: reducedMotion || instant ? 'instant' : 'smooth' });
+  if (focus) {
+    userNavigated = true;
+    const heading = sections[i].querySelector('h1, h2');
+    heading.setAttribute('tabindex', '-1');
+    heading.focus({ preventScroll: true });
+  }
+}
+
+function renderModal(id) {
+  const category = $('#story-category');
+  const content = $('#story-content');
+  $('#story-pagination').replaceChildren();
+  if (id === 'projects') {
+    category.textContent = 'THE WORKSHOP / 8 EXPERIMENTS';
+    content.innerHTML = `<h2 id="story-title" class="story-title">Made along the way.</h2><p class="story-body">A collection of useful tools, learning spaces, and things made just for the fun of it.</p>${projects.map(projectEntry).join('')}`;
+  } else if (id.startsWith('research')) {
+    const stage = id.startsWith('research-') ? id.slice('research-'.length) : null;
+    const entries = stage ? publications.filter(paper => paper.stage === stage) : publications;
+    const stageInfo = publicationStages.find(group => group.id === stage);
+    category.textContent = `RESEARCH / ${entries.length} WORKS`;
+    const filters = [{ id: null, label: `All ${publications.length}` }, ...publicationStages.map(group => ({ id: group.id, label: `${group.id === 'ornl' ? 'ORNL' : group.id === 'brown' ? 'Brown' : 'USTC'} ${publications.filter(paper => paper.stage === group.id).length}` }))];
+    content.innerHTML = `<h2 id="story-title" class="story-title">${stageInfo ? escapeHTML(stageInfo.label) : 'Research, in detail.'}</h2><p class="story-body">Full citations, publication links, and local PDFs. Journal articles, conference proceedings, preprints, and conference abstracts are listed separately.</p><nav class="publication-filters" aria-label="Publication stages">${filters.map(filter => `<button data-open="research${filter.id ? '-'+filter.id : ''}" aria-pressed="${filter.id === stage}">${filter.label}</button>`).join('')}</nav><div class="publication-catalog">${stage ? publicationGroups(entries) : stageCatalog(entries)}</div><div class="publication-catalog-footer"><a class="text-link" href="./publications.html" target="_blank" rel="noopener noreferrer">Open the full bibliography ${icon('external')}</a>${external('https://scholar.google.com/citations?user=i-U0wBsAAAAJ&sortby=pubdate', 'Google Scholar')}</div>`;
+  } else if (id === 'about') {
+    category.textContent = 'THE PERSON BEHIND THE JOURNEY';
+    content.innerHTML = `<img class="about-photo" src="./file/photo.jpg" width="80" height="80" alt="Lijie Ding"><h2 id="story-title" class="story-title">Hi, I’m Lijie.</h2><p class="story-body">From growing up in Hefei to studying physics at USTC and Brown, working in quantitative finance, and researching at Oak Ridge National Laboratory—this is a little geography of my life.</p><p class="story-body">My work connects soft matter, scientific computing, scattering, machine learning, and agentic AI. Along the way, I make small apps and leave room for music and play.</p><p class="handwritten">be useful &amp; interesting.</p><nav class="about-links" aria-label="Profile links">${external('./file/cv_resume/cv_lding.pdf','CV','')}${external('https://orcid.org/0000-0002-2745-4606','ORCiD','')}${external('https://scholar.google.com/citations?user=i-U0wBsAAAAJ','Scholar','')}${external('https://github.com/ljding94','GitHub','')}${external('https://www.youtube.com/@ljding0','YouTube','')}</nav>`;
+  }
+}
+function openModal(id, updateHash = true) {
+  if (!modalIDs.has(id)) return;
+  if (!dialog.open) {
+    returnFocus = document.activeElement;
+    modalReturnHash = '#' + stops[Math.max(0, activeIndex)].id;
+  }
+  renderModal(id);
+  if (updateHash && location.hash !== `#${id}`) history.pushState(null, '', `#${id}`);
+  if (!dialog.open) dialog.showModal();
+  dialog.scrollTop = 0;
+  $('#close-dialog').focus({ preventScroll: true });
+}
+dialog.addEventListener('close', () => {
+  if (!closingFromNavigation) history.replaceState(null, '', location.pathname + location.search + modalReturnHash);
+  closingFromNavigation = false;
+  if (returnFocus?.isConnected) returnFocus.focus({ preventScroll: true });
+});
+dialog.addEventListener('click', event => {
+  if (event.target !== dialog) return;
+  const rect = dialog.getBoundingClientRect();
+  if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+});
+document.addEventListener('click', event => {
+  const jump = event.target.closest('[data-jump]');
+  const open = event.target.closest('[data-open]');
+  if (jump) { event.preventDefault(); jumpTo(jump.dataset.jump); }
+  else if (open) { event.preventDefault(); openModal(open.dataset.open); }
+  if (event.target.closest('#close-dialog, [data-close]')) dialog.close();
+});
+function restoreLocation() {
+  const id = location.hash.slice(1);
+  if (modalIDs.has(id)) openModal(id, false);
+  else if (stopIndex.has(id)) jumpTo(id, { updateHash: false, instant: true, focus: false });
+  else if (dialog.open) { closingFromNavigation = true; dialog.close(); }
+}
+window.addEventListener('popstate', restoreLocation);
+const motionButton = $('#motion-toggle');
+function updateMotion() {
+  document.body.classList.toggle('reduce-motion', reducedMotion);
+  motionButton.setAttribute('aria-pressed', String(reducedMotion));
+  motionButton.setAttribute('aria-label', reducedMotion ? 'Enable cinematic camera movement' : 'Reduce camera movement');
+  motionButton.innerHTML = icon(reducedMotion ? 'play' : 'pause');
+  motionButton.title = reducedMotion ? 'Enable camera movement' : 'Reduce camera movement';
+  schedule();
+}
+motionButton.addEventListener('click', () => { reducedMotion = !reducedMotion; updateMotion(); });
+motionQuery.addEventListener('change', event => { reducedMotion = event.matches; updateMotion(); });
+updateMotion();
+// Keep text and direct links available even if WebGL or the mapping module fails.
+import('./world.js?v=drive-3').then(({ createWorld }) => {
+  map = createWorld({
+    container: $('#scene'), stops,
+    onReady: ({ fallback = false } = {}) => {
+      document.body.classList.remove('map-unavailable');
+      document.body.classList.add('map-ready');
+      document.body.classList.toggle('map-local', fallback);
+      $('#map-status').textContent = fallback ? 'World overview · street detail unavailable' : '';
+      schedule();
+    },
+    onError: () => {
+      document.body.classList.remove('map-ready');
+      document.body.classList.add('map-unavailable');
+      $('#map-status').textContent = 'The map is unavailable. Your journey continues below.';
+    },
+  });
+  schedule();
+}).catch(error => {
+  console.warn('The geographic atlas could not start; the written journey is still available.', error);
+  document.body.classList.add('map-unavailable');
+  $('#map-status').textContent = 'The map is unavailable. Your journey continues below.';
+});
+requestAnimationFrame(() => { measure(); restoreLocation(); schedule(); });
+window.addEventListener('pageshow', schedule);

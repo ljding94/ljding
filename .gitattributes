@@ -1,0 +1,5 @@
+# Preserve document bytes and keep generated binary content out of text diffs.
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
