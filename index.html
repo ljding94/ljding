@@ -3,21 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f4f1e8">
+  <meta name="theme-color" content="#fffffe">
   <meta name="color-scheme" content="light">
   <meta name="description" content="Lijie Ding’s journey, traced across the real world. From Hefei to Providence, New York, and Oak Ridge National Laboratory: physics, research, code, and the occasional detour.">
-  <meta property="og:title" content="Lijie Ding — A life of curiosity">
+  <meta property="og:title" content="Lijie Ding — Life is an adventure">
   <meta property="og:description" content="A scroll through the places that shaped me, and the things I make along the way.">
   <meta property="og:type" content="website">
-  <title>Lijie Ding — A life of curiosity</title>
+  <title>Lijie Ding — Life is an adventure</title>
   <link rel="icon" type="image/svg+xml" href="./file/compass.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="preload" href="./file/fonts/dm-sans-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./file/fonts/dm-serif-display-latin-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./file/fonts/dm-serif-display-latin-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./vendor/maplibre-gl.css">
-  <link rel="stylesheet" href="./style.css?v=research-1">
+  <link rel="stylesheet" href="./style.css?v=resize-1">
   <script defer src="./vendor/maplibre-gl.js"></script>
-  <script type="module" src="./app.js?v=research-2"></script>
+  <script type="module" src="./app.js?v=resize-1"></script>
 </head>
 <body data-mode="intro" data-scene="intro">
   <a class="skip-link" href="#journey">Skip to the journey</a>
@@ -47,24 +47,20 @@
     <div id="scene" class="map-scene" aria-label="A real-world map following Lijie Ding’s journey"></div>
     <div id="map-fallback" class="map-fallback" aria-hidden="true">
       <svg viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid slice">
-        <defs><radialGradient id="earth-sea"><stop stop-color="#c1d2c4"/><stop offset="1" stop-color="#a8c1b3"/></radialGradient><clipPath id="earth-edge"><circle cx="540" cy="350" r="255"/></clipPath></defs>
-        <circle cx="540" cy="350" r="264" fill="none" stroke="#a9bbaa" stroke-opacity=".3"/><circle cx="540" cy="350" r="255" fill="url(#earth-sea)"/>
-        <g clip-path="url(#earth-edge)" fill="#e5e4c7" stroke="#b4bd9f" stroke-width="1.4"><path d="m345 153 62-32 60 15 24 25 44-2 35 32-2 35 27 23-22 37-36 3-25 45-37-5-28-32-34-15-30-59-27-12Z"/><path d="m469 316 43 10 35 41-4 40-28 34-4 57-24 40-20-27-9-50-20-40 11-43Z"/><path d="m584 167 53-39 83 10 68 48 50 57-10 37-44 6-16 31-54-4-20-30-39-13-20-35-42-16Z"/><path d="m601 271 46 17 17 42-11 53-29 32-19-18-16-54-17-31Z"/><path d="m741 444 46-17 34 25-3 25-41 7-39-19Z"/><path d="m420 576 87-14 123 14 86-4 82 20-42 27-255 3Z"/></g>
-        <g clip-path="url(#earth-edge)" fill="none" stroke="#f7f4e4" stroke-opacity=".35" stroke-width="1"><ellipse cx="540" cy="350" rx="255" ry="83"/><ellipse cx="540" cy="350" rx="255" ry="174"/><ellipse cx="540" cy="350" rx="83" ry="255"/><ellipse cx="540" cy="350" rx="174" ry="255"/><path d="M285 350h510M540 95v510"/></g>
-        <path d="M688 287Q580 76 421 254" fill="none" stroke="#b76a49" stroke-width="2" stroke-dasharray="4 6"/><circle cx="688" cy="287" r="5" fill="#b76a49"/><circle cx="421" cy="254" r="5" fill="#b76a49"/>
+        <defs><clipPath id="earth-edge"><circle cx="540" cy="350" r="255"/></clipPath></defs>
+        <circle cx="540" cy="350" r="264" fill="none" stroke="#90b4ce" stroke-opacity=".3"/><circle cx="540" cy="350" r="255" fill="#d8eefe"/>
+        <g clip-path="url(#earth-edge)" fill="#fffffe" stroke="#90b4ce" stroke-width="1.4"><path d="m345 153 62-32 60 15 24 25 44-2 35 32-2 35 27 23-22 37-36 3-25 45-37-5-28-32-34-15-30-59-27-12Z"/><path d="m469 316 43 10 35 41-4 40-28 34-4 57-24 40-20-27-9-50-20-40 11-43Z"/><path d="m584 167 53-39 83 10 68 48 50 57-10 37-44 6-16 31-54-4-20-30-39-13-20-35-42-16Z"/><path d="m601 271 46 17 17 42-11 53-29 32-19-18-16-54-17-31Z"/><path d="m741 444 46-17 34 25-3 25-41 7-39-19Z"/><path d="m420 576 87-14 123 14 86-4 82 20-42 27-255 3Z"/></g>
+        <g clip-path="url(#earth-edge)" fill="none" stroke="#fffffe" stroke-opacity=".35" stroke-width="1"><ellipse cx="540" cy="350" rx="255" ry="83"/><ellipse cx="540" cy="350" rx="255" ry="174"/><ellipse cx="540" cy="350" rx="83" ry="255"/><ellipse cx="540" cy="350" rx="174" ry="255"/><path d="M285 350h510M540 95v510"/></g>
+        <path d="M688 287Q580 76 421 254" fill="none" stroke="#ef4565" stroke-width="2" stroke-dasharray="4 6"/><circle cx="688" cy="287" r="5" fill="#ef4565"/><circle cx="421" cy="254" r="5" fill="#ef4565"/>
       </svg>
     </div>
     <div class="map-vignette" aria-hidden="true"></div>
     <p id="map-status" class="map-status" role="status">Finding our place in the world…</p>
-    <div class="map-topline" aria-hidden="true"><span>A PERSONAL ATLAS</span><span>VOL. 01 / STILL UNFOLDING</span></div>
-    <div class="map-compass" aria-hidden="true"><span>N</span><svg viewBox="0 0 60 60"><path d="m30 5 7 25-7 25-7-25Z"/><path d="m5 30 25-7 25 7-25 7Z"/></svg></div>
-    <div class="map-location" aria-live="off"><span class="location-dot"></span><div><span id="location-label">Somewhere between science &amp; play</span><span id="coordinates-label">ONE LIFE · MANY PLACES</span></div></div>
     <div id="travel-label" class="travel-label"></div>
-    <div id="map-attribution"></div>
   </div>
 
   <header class="site-header">
-    <a class="brand" href="#intro" data-jump="intro" aria-label="Lijie Ding, back to the beginning"><span class="brand-mark"><svg class="icon"><use href="#i-compass"/></svg></span><span>Lijie Ding<span class="brand-subtitle">a small world</span></span></a>
+    <a class="brand" href="#intro" data-jump="intro" aria-label="Lijie Ding 丁历杰, back to the beginning"><img class="brand-photo" src="./file/photo.jpg" width="56" height="56" alt=""><span class="brand-name">Lijie Ding<span class="brand-separator"> : </span><span class="brand-chinese" lang="zh-Hans">丁历杰</span></span></a>
     <nav class="main-nav" aria-label="Main navigation">
       <a href="#hefei" data-jump="hefei">The journey</a>
       <a href="#ornl" data-jump="ornl">Now</a>
@@ -75,13 +71,12 @@
     <div class="header-links"><a href="https://github.com/ljding94" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg class="icon"><use href="#i-github"/></svg></a><a href="https://www.youtube.com/@ljding0" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg class="icon"><use href="#i-youtube"/></svg></a><a class="cv-link" href="./file/cv_resume/cv_lding.pdf" target="_blank" rel="noopener noreferrer">My CV <svg class="icon"><use href="#i-external"/></svg></a></div>
   </header>
 
-  <main id="journey" tabindex="-1" aria-label="A life of curiosity"><div id="journey-steps"></div></main>
+  <main id="journey" tabindex="-1" aria-label="Life is an adventure"><div id="journey-steps"></div></main>
 
   <aside class="chapter-rail" aria-label="Jump to a chapter"><ul id="chapter-nav"></ul></aside>
   <div class="journey-progress-track"><div id="journey-progress"></div></div>
-  <div class="journey-hud"><span id="current-stop-label">THE WORLD IS A GOOD PLACE TO BEGIN</span><div class="journey-controls"><button id="view-reset" class="icon-button" data-jump="intro" aria-label="Back to the beginning"><svg class="icon"><use href="#i-reset"/></svg></button><button id="motion-toggle" class="icon-button" aria-label="Reduce camera motion" aria-pressed="false"><svg class="icon"><use href="#i-pause"/></svg></button></div></div>
+  <div class="journey-hud"><div class="journey-controls"><button id="view-reset" class="icon-button" data-jump="intro" aria-label="Back to the beginning"><svg class="icon"><use href="#i-reset"/></svg></button></div></div>
 
-  <footer class="site-footer"><a href="#intro" data-jump="intro">Back to the beginning ↑</a><span>Made of questions &amp; little experiments.</span><a href="https://www.youtube.com/@ljding0" target="_blank" rel="noopener noreferrer">Find me on YouTube ↗</a></footer>
 
   <dialog id="story-dialog" class="story-dialog" aria-labelledby="story-title"><div class="story-shell"><div class="story-toolbar"><span id="story-category" class="eyebrow"></span><button class="icon-button close-dialog" id="close-dialog" aria-label="Close story"><svg class="icon"><use href="#i-close"/></svg></button></div><div id="story-content"></div><div id="story-pagination" class="story-pagination"></div></div></dialog>
   <noscript><section class="noscript-content"><h1>Lijie Ding</h1><p>Physics, code, and the occasional detour. My journey began in Hefei, Anhui, with 瑶海实验小学, Hefei No. 42 Middle School, and Hefei No. 8 High School. I studied Applied Physics at USTC (2013–2017), completed a Physics Ph.D. at Brown University (2017–2022), worked as a quantitative strategist at Goldman Sachs (2022–2024), and joined Oak Ridge National Laboratory in 2024.</p><p>School years: 瑶海实验小学 (1999–2006), Hefei No. 42 Middle School (2006–2010), Hefei No. 8 High School (2010–2013).</p><p><a href="./publications.html">Complete bibliography with PDFs</a></p><h2>A few useful paths</h2><p>The illustrated map needs JavaScript. You can still explore my work here.</p><a href="./file/cv_resume/cv_lding.pdf">CV</a> · <a href="https://scholar.google.com/citations?user=i-U0wBsAAAAJ">Google Scholar</a> · <a href="https://orcid.org/0000-0002-2745-4606">ORCiD</a><ul><li><a href="https://chordbook.ljding.com">ChordBook</a> · <a href="https://github.com/ljding94/ChordBook">Source</a></li><li><a href="https://stl2sas.ljding.app/">STL2SAS</a> · <a href="https://github.com/ljding94/STL2SAS">Source</a></li><li><a href="https://learn.ljding.app">Learn Some AI</a> · <a href="https://github.com/znding04/learn-some-ai">Source</a></li><li><a href="https://arcade.ljding.app">Play Arcade Games</a> · <a href="https://github.com/znding04/play-arcade-games">Source</a></li><li><a href="https://hangwith.ljding.app/#/">Who To Hang With</a> · <a href="https://github.com/znding04/who-to-hang-with">Source</a></li><li><a href="https://mandarin.ljding.app">Learn Mandarin</a> · <a href="https://github.com/znding04/learn-mandarin">Source</a></li><li><a href="https://korean.ljding.app">Learn Korean</a> · <a href="https://github.com/znding04/learn-korean">Source</a></li><li><a href="https://survivor.ljding.app">Pickle Survivor</a> · <a href="https://github.com/znding04/survivor-game">Source</a></li></ul></section></noscript>

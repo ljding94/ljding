@@ -1,0 +1,232 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-16T20:17:51.562248+00:00",
+  "attribution": {
+    "text": "© OpenStreetMap contributors · OpenMapTiles · OpenFreeMap",
+    "url": "https://www.openstreetmap.org/copyright"
+  },
+  "regions": [
+    {
+      "id": "hefei-context",
+      "url": "./atlas/hefei-context.geojson",
+      "stops": [
+        "hefei",
+        "elementary",
+        "middle",
+        "high",
+        "ustc"
+      ],
+      "bounds": [
+        113,
+        29.5,
+        123,
+        35.2
+      ],
+      "minzoom": 7,
+      "featureCount": 5,
+      "bytes": 502423,
+      "gzipBytes": 133508,
+      "lod": "context",
+      "priority": 0
+    },
+    {
+      "id": "hefei-metro",
+      "url": "./atlas/hefei-metro.geojson",
+      "stops": [
+        "hefei",
+        "elementary",
+        "middle",
+        "high",
+        "ustc"
+      ],
+      "bounds": [
+        116.8,
+        31.5,
+        118,
+        32.4
+      ],
+      "minzoom": 9.5,
+      "featureCount": 8,
+      "bytes": 1249859,
+      "gzipBytes": 290285,
+      "lod": "context",
+      "priority": 10
+    },
+    {
+      "id": "hefei",
+      "url": "./atlas/hefei.geojson",
+      "stops": [
+        "hefei",
+        "elementary",
+        "middle",
+        "high",
+        "ustc"
+      ],
+      "bounds": [
+        117.12,
+        31.765,
+        117.385,
+        31.93
+      ],
+      "minzoom": 12,
+      "featureCount": 28,
+      "bytes": 922348,
+      "gzipBytes": 214083,
+      "lod": "detail",
+      "priority": 20
+    },
+    {
+      "id": "brown",
+      "url": "./atlas/brown.geojson",
+      "stops": [
+        "brown"
+      ],
+      "bounds": [
+        -71.465,
+        41.765,
+        -71.315,
+        41.9
+      ],
+      "minzoom": 12,
+      "featureCount": 57,
+      "bytes": 1179574,
+      "gzipBytes": 231750,
+      "lod": "detail",
+      "priority": 20
+    },
+    {
+      "id": "finance",
+      "url": "./atlas/finance.geojson",
+      "stops": [
+        "finance"
+      ],
+      "bounds": [
+        -74.12,
+        40.65,
+        -73.91,
+        40.83
+      ],
+      "minzoom": 12,
+      "featureCount": 699,
+      "bytes": 1278623,
+      "gzipBytes": 260565,
+      "lod": "detail",
+      "priority": 20
+    },
+    {
+      "id": "ornl",
+      "url": "./atlas/ornl.geojson",
+      "stops": [
+        "ornl",
+        "playground"
+      ],
+      "bounds": [
+        -84.55,
+        35.75,
+        -84.0,
+        36.2
+      ],
+      "minzoom": 11.5,
+      "featureCount": 27,
+      "bytes": 1217333,
+      "gzipBytes": 311583,
+      "lod": "detail",
+      "priority": 20
+    },
+    {
+      "id": "ornl-context",
+      "url": "./atlas/ornl-context.geojson",
+      "stops": [
+        "drive-tn",
+        "ornl",
+        "playground"
+      ],
+      "bounds": [
+        -85.6,
+        35.1,
+        -82,
+        37
+      ],
+      "minzoom": 7.5,
+      "featureCount": 6,
+      "bytes": 969241,
+      "gzipBytes": 246909,
+      "lod": "context",
+      "priority": 10
+    },
+    {
+      "id": "northeast",
+      "url": "./atlas/northeast.geojson",
+      "stops": [
+        "brown",
+        "drive-nyc",
+        "finance",
+        "drive-tn"
+      ],
+      "bounds": [
+        -77,
+        34,
+        -65,
+        46
+      ],
+      "minzoom": 5,
+      "featureCount": 7,
+      "bytes": 1607587,
+      "gzipBytes": 372899,
+      "lod": "context",
+      "priority": 5
+    },
+    {
+      "id": "southeast",
+      "url": "./atlas/southeast.geojson",
+      "stops": [
+        "flight",
+        "brown",
+        "drive-nyc",
+        "finance",
+        "drive-tn",
+        "ornl",
+        "playground",
+        "horizon"
+      ],
+      "bounds": [
+        -100,
+        0,
+        -45,
+        60
+      ],
+      "minzoom": 3,
+      "featureCount": 5,
+      "bytes": 529553,
+      "gzipBytes": 150964,
+      "lod": "context",
+      "priority": 0
+    }
+  ],
+  "sources": [
+    {
+      "provider": "OpenFreeMap",
+      "url": "https://openfreemap.org/",
+      "tileJSON": "https://tiles.openfreemap.org/planet",
+      "tileSnapshot": "https://tiles.openfreemap.org/planet/20261214_190122_pt/{z}/{x}/{y}.pbf",
+      "schema": "OpenMapTiles",
+      "license": "Open Database License (ODbL) 1.0",
+      "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "tileCount": 270,
+      "sourceTileBytes": 27199451,
+      "coverageBasis": "work/atlas-frustums.json: 371 full-canvas camera samples across 7 viewports, positions 0..13 at 0.25 intervals; detailed sources are conditional on full-canvas containment",
+      "downloadBytesThisRun": 0,
+      "requestsThisRun": 0,
+      "coordinateSystem": "WGS84 longitude,latitude",
+      "layers": [
+        "water",
+        "park",
+        "landcover",
+        "landuse",
+        "building",
+        "transportation",
+        "boundary"
+      ]
+    }
+  ]
+}

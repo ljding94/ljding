@@ -70,7 +70,7 @@ const tennesseeDrive = [
 export const journeyStops = [
   {
     id: 'intro', type: 'intro', coords: [-25, 31], zoom: 1.4, pitch: 0, bearing: 0,
-    label: 'A small world', title: 'A life of curiosity.', eyebrow: 'LIJIE DING / A GEOGRAPHICAL AUTOBIOGRAPHY', date: 'Here, now',
+    label: 'A small world', title: 'Life is an adventure.', eyebrow: 'LIJIE DING / A GEOGRAPHICAL AUTOBIOGRAPHY', date: 'Here, now',
     body: 'Physics, code, and the occasional detour. Follow the places that connect my life and the things I make.',
     secondary: 'From a hometown in China to research in Tennessee. Scroll to follow the journey.',
   },
@@ -117,7 +117,7 @@ export const journeyStops = [
     route: { mode: 'flight', coordinates: flightPath, caption: 'Illustrative flight connection · airports and stopovers are not depicted' },
   },
   {
-    id: 'brown', type: 'place', coords: locations.brown, zoom: 15, pitch: 47, bearing: -20,
+    id: 'brown', type: 'place', coords: locations.brown, zoom: 16.3, pitch: 47, bearing: -20,
     label: 'Brown University', title: 'Small things. Rich worlds.', eyebrow: '07 / SOFT MATTER', date: '2017 — 2022',
     body: 'At Brown, I used Monte Carlo simulations to study chiral liquid crystals on deformable surfaces. My Ph.D. explored how shape and orientational order emerge together in soft matter.',
     secondary: 'Providence, Rhode Island', facts: ['Ph.D. in Physics', 'Advisors: Robert A. Pelcovits & Thomas R. Powers'],
@@ -131,7 +131,7 @@ export const journeyStops = [
     route: { mode: 'drive', coordinates: northeastDrive, caption: 'Illustrative road journey · not an exact itinerary' },
   },
   {
-    id: 'finance', type: 'place', coords: locations.finance, zoom: 14.3, pitch: 52, bearing: -25,
+    id: 'finance', type: 'place', coords: locations.finance, zoom: 16, pitch: 52, bearing: -25,
     label: 'Goldman Sachs, NYC', mapLabel: 'Goldman Sachs · 200 West Street', title: 'From physics to finance.', eyebrow: '09 / A DIFFERENT KIND OF MODEL', date: '2022 — 2024',
     body: 'A chapter as a quantitative strategist at Goldman Sachs, applying mathematical and computational thinking in a different setting.',
     secondary: '200 West Street · New York City',
@@ -160,7 +160,7 @@ export const journeyStops = [
   },
   {
     id: 'horizon', type: 'outro', coords: [-53, 31], zoom: 1.7, pitch: 0, bearing: 0,
-    label: 'An open horizon', title: 'Still unfolding.', eyebrow: '13 / THE NEXT CHAPTER', date: 'Here, now',
+    label: 'An open horizon', title: 'Keep exploring.', eyebrow: '13 / THE NEXT CHAPTER', date: 'Here, now',
     body: 'The geography changes. The questions keep coming. There is more to make, more to learn, and room for another detour.',
     secondary: 'Be useful & interesting.',
   },
