@@ -45,6 +45,8 @@ Open [localhost:8027](http://localhost:8027). No package installation or build s
 
 ## Updating the story
 
+Start with [TIMELINE.md](./TIMELINE.md) to add memories, dated events, and bullet points for each life chapter. It includes the current story, all 38 publications, and eight projects. This is a manually maintained planning document; edits do not automatically change the live website.
+
 Edit `journeyStops` in `content.js` to change the story, camera coordinates, zoom, bearing, pitch, and travel connections. Coordinates use WGS84 `[longitude, latitude]`. Edit `projects` in the same file for application descriptions, live URLs, and source repositories. Publication metadata and PDF links live in `publications.js`. Keep no-JavaScript links in `index.html` aligned with the project list.
 
 School names and Hefei as hometown were supplied directly by Lijie. Confirmed school years are 1999–2006 (elementary), 2006–2010 (middle), and 2010–2013 (high school). The school pins use researched school-area or representative campus locations, with attended campuses still to be confirmed. USTC’s East Campus provides a geographic reference for the university. See `work/geography-notes.md` before refining these anchors, especially when using a Chinese mapping service whose display coordinates may be GCJ-02 rather than WGS84.
