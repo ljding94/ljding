@@ -101,7 +101,6 @@ body[data-mode='travel'] .map-vignette { background: var(--paper); }
 .step-title em { color: var(--accent); font-weight: 400; }
 .step-copy, .step-secondary { font-size: 13px; color: #5f6c7b; line-height: 1.95; margin: 0 0 15px; }
 .step-secondary { font-size: 12px; color: var(--muted); }
-.location-note, .route-note { font-size: 10px; line-height: 1.8; color: #5f6c7b; margin: 18px 0 0; }
 .step-facts { padding: 13px 0 13px 17px; margin: 20px 0 0; border-top: 1px solid var(--border); font-size: 11px; color: #5f6c7b; line-height: 1.9; }
 .step-facts li + li { margin-top: 5px; }
 .step-details { margin-top: 24px; }
@@ -242,7 +241,6 @@ body:has(dialog[open]) { overflow: hidden; }
   .step-copy { font-size: 12px; line-height: 1.9; }
   .step-secondary { font-size: 11px; }
   .step-facts { font-size: 10px; }
-  .location-note, .route-note { font-size: 9px; }
   .step-actions { gap: 10px 18px; }
   .step-actions .primary-button { min-height: 44px; }
   .step-details { margin-top: 20px; }
@@ -305,7 +303,6 @@ body:has(dialog[open]) { overflow: hidden; }
 .reduce-motion *, .reduce-motion *::before, .reduce-motion *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
 
 /* Structured labels carry the same rhythm for papers, apps, and travel. */
-.location-note .icon { display: inline-block; width: 11px; height: 11px; margin-right: 5px; vertical-align: -2px; }
 /* Keep the reading column quiet as street-level detail comes into view. */
 @media (min-width: 761px) {
   body:not([data-mode='intro']) .map-vignette {
@@ -510,7 +507,7 @@ body { font-size: var(--type-reading); }
 :is(.brand, .brand-chinese, .main-nav, .header-links .cv-link,
 .hero-description, .hero-actions .primary-button, .hero-actions .text-link,
 .story-card, .step-copy, .step-secondary, .step-facts, .step-eyebrow,
-.step-location, .step-date, .location-note, .route-note, .step-actions a,
+.step-location, .step-date, .step-actions a,
 .step-actions button, .inline-work .work-type, .inline-work .work-name,
 .travel-route, .stage-research-heading, .publication-kind, .publication-title,
 .publication-authors, .publication-venue, .publication-links a,

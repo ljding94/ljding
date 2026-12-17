@@ -85,21 +85,18 @@ export const journeyStops = [
     label: '瑶海实验小学', title: 'The first school days.', eyebrow: '02 / ELEMENTARY SCHOOL', date: '1999 — 2006',
     body: 'I went to 瑶海实验小学—Yaohai Experimental Primary School—in Hefei. This is the first school on the trail.',
     secondary: '瑶海实验小学 · Yaohai Experimental Primary School',
-    locationNote: 'School area shown; the attended campus is still to be confirmed.',
   },
   {
     id: 'middle', type: 'place', coords: locations.middle, zoom: 15.1, pitch: 42, bearing: 12,
     label: 'Hefei No. 42', title: 'The next chapter, nearby.', eyebrow: '03 / MIDDLE SCHOOL', date: '2006 — 2010',
     body: 'I continued my education at Hefei No. 42 Middle School, here in Hefei.',
     secondary: '合肥市第四十二中学 · Hefei No. 42 Middle School',
-    locationNote: 'Main-campus area shown; the attended campus is still to be confirmed.',
   },
   {
     id: 'high', type: 'place', coords: locations.high, zoom: 14.5, pitch: 42, bearing: -15,
     label: 'Hefei No. 8', title: 'Before university.', eyebrow: '04 / HIGH SCHOOL', date: '2010 — 2013',
     body: 'I attended Hefei No. 8 High School before going on to study physics at USTC. The next destination was still in my hometown.',
     secondary: '合肥市第八中学 · Hefei No. 8 High School',
-    locationNote: 'Kuanghe campus area shown approximately; the attended campus is still to be confirmed.',
   },
   {
     id: 'ustc', type: 'place', coords: locations.ustc, zoom: 14.7, pitch: 48, bearing: 18,
@@ -107,14 +104,13 @@ export const journeyStops = [
     body: 'At the University of Science and Technology of China, I studied Applied Physics. My undergraduate thesis explored irreversible Monte Carlo algorithms.',
     secondary: '中国科学技术大学 · University of Science and Technology of China',
     facts: ['B.Sc. in Applied Physics', 'Undergraduate advisor: Youjin Deng'],
-    locationNote: 'East Campus provides a geographic reference for USTC.',
   },
   {
     id: 'flight', type: 'travel', coords: [160, 55], zoom: .7, pitch: 0, bearing: 0,
     label: 'Hefei → Providence', title: 'A much wider world.', eyebrow: '06 / ACROSS THE WORLD', date: '2017',
     body: 'The next chapter took me from Hefei to Providence, Rhode Island, for a Ph.D. at Brown University.',
     secondary: 'China → United States',
-    route: { mode: 'flight', coordinates: flightPath, caption: 'Illustrative flight connection · airports and stopovers are not depicted' },
+    route: { mode: 'flight', coordinates: flightPath },
   },
   {
     id: 'brown', type: 'place', coords: locations.brown, zoom: 16.3, pitch: 47, bearing: -20,
@@ -128,7 +124,7 @@ export const journeyStops = [
     label: 'Providence → New York', title: 'Down the Northeast coast.', eyebrow: '08 / ON THE ROAD', date: '2022',
     body: 'From Providence, the journey continues toward New York City—and a different kind of mathematical model.',
     secondary: 'Providence → New York City',
-    route: { mode: 'drive', coordinates: northeastDrive, caption: 'Illustrative road journey · not an exact itinerary' },
+    route: { mode: 'drive', coordinates: northeastDrive },
   },
   {
     id: 'finance', type: 'place', coords: locations.finance, zoom: 16, pitch: 52, bearing: -25,
@@ -142,7 +138,7 @@ export const journeyStops = [
     label: 'New York → Tennessee', title: 'A road toward research.', eyebrow: '10 / HEADING SOUTH', date: '2024',
     body: 'The next move led south, from the New York area to Oak Ridge National Laboratory, Tennessee. Physics and scientific research were coming back into focus.',
     secondary: 'New York City → Oak Ridge National Laboratory',
-    route: { mode: 'drive', coordinates: tennesseeDrive, caption: 'Illustrative road journey · not an exact itinerary' },
+    route: { mode: 'drive', coordinates: tennesseeDrive },
   },
   {
     id: 'ornl', type: 'place', coords: locations.ornl, zoom: 12.8, pitch: 45, bearing: -18,
@@ -156,7 +152,6 @@ export const journeyStops = [
     label: 'Along the way', title: 'Room for a little play.', eyebrow: '12 / THE SIDE QUESTS', date: 'Along the way',
     body: 'Some paths lead to a paper. Others lead to a chord progression, a game, or a small tool for everyday life. These experiments travel with me.',
     secondary: 'Music, learning, games & small useful things', projects: ['chordbook', 'learn-ai', 'arcade'],
-    locationNote: 'These projects are not tied to a particular place on the map.',
   },
   {
     id: 'horizon', type: 'outro', coords: [-53, 31], zoom: 1.7, pitch: 0, bearing: 0,

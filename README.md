@@ -49,7 +49,7 @@ Edit `journeyStops` in `content.js` to change the story, camera coordinates, zoo
 
 School names and Hefei as hometown were supplied directly by Lijie. Confirmed school years are 1999–2006 (elementary), 2006–2010 (middle), and 2010–2013 (high school). The school pins use researched school-area or representative campus locations, with attended campuses still to be confirmed. USTC’s East Campus provides a geographic reference for the university. See `work/geography-notes.md` before refining these anchors, especially when using a Chinese mapping service whose display coordinates may be GCJ-02 rather than WGS84.
 
-Flight and driving connections are illustrative. They do not claim exact airports, stopovers, roads, or personal stops. Preserve the location notes and route captions when refining the content.
+Flight and driving connections are illustrative. They do not claim exact airports, stopovers, roads, or personal stops. Geographic uncertainties and route assumptions are recorded in `work/geography-notes.md`; editorial map notes are omitted from the public timeline.
 
 Career milestones were curated from the local CV. Subsequent source changes are not imported automatically. The published CV is `file/cv_resume/cv_lding.pdf`; the résumé is `file/cv_resume/resume_lding.pdf`. Replace these PDFs when updating them. Editing LaTeX sources alone does not rebuild PDFs during deployment.
 
