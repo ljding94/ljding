@@ -1,5 +1,5 @@
-import { journeyStops as stops, projects } from './content.js?v=notes-1';
-import { placePhotos } from './place-photos.js?v=middle-building-1';
+import { journeyStops as stops, projects } from './content.js?v=cpho-1';
+import { placePhotos } from './place-photos.js?v=cpho-1';
 import { publications } from './publications.js?v=catalog-1';
 import { publicationStages, publicationGroups, stageCatalog } from './publication-view.js?v=catalog-1';
 
@@ -30,7 +30,7 @@ function projectEntry(project) {
   return `<article class="project-entry"><span class="project-symbol">${icon(project.icon)}</span><div><div class="project-top"><a class="project-name" href="${project.url}" target="_blank" rel="noopener noreferrer">${escapeHTML(project.name)}</a><span class="project-category">${escapeHTML(project.category)}</span></div><p class="project-description">${escapeHTML(project.description)}</p><div class="project-links">${external(project.url, 'Explore', '')}${external(project.source, 'Source', '')}</div></div></article>`;
 }
 function inlineWork(stop) {
-  const stagePapers = publications.filter(paper => paper.stage === stop.id);
+  const stagePapers = stop.researchStage === false ? [] : publications.filter(paper => paper.stage === (stop.researchStage || stop.id));
   const selectedProjects = (stop.projects || []).map(id => projects.find(p => p.id === id)).filter(Boolean);
   const facts = stop.facts?.length ? `<ul class="step-facts">${stop.facts.map(f => `<li>${escapeHTML(f)}</li>`).join('')}</ul>` : '';
   let research = '';
@@ -41,10 +41,10 @@ function inlineWork(stop) {
   return facts + research + apps;
 }
 function actions(stop) {
-  if (stop.id === 'ustc') return '<button class="text-link" data-open="research-ustc">USTC publication list '+icon('arrow')+'</button>'+external('./file/cv_resume/cv_lding.pdf', 'The full CV');
+  if (stop.researchStage === 'ustc') return '<button class="text-link" data-open="research-ustc">USTC publication list '+icon('arrow')+'</button>'+external('./file/cv_resume/cv_lding.pdf', 'The full CV');
   if (stop.id === 'brown') return '<button class="text-link" data-open="research-brown">Brown publication list '+icon('arrow')+'</button>';
   if (stop.id === 'ornl') return '<button class="text-link" data-open="research-ornl">All research & publications '+icon('arrow')+'</button>';
-  if (stop.id === 'playground') return '<button class="text-link" data-open="projects">All 8 experiments '+icon('arrow')+'</button>'+external('https://www.youtube.com/@ljding0','Find me on YouTube');
+  if (stop.id === 'playground') return '<button class="text-link" data-open="projects">All 8 apps '+icon('arrow')+'</button>'+external('https://www.youtube.com/@ljding0','Find me on YouTube');
   if (stop.id === 'horizon') return '<button class="primary-button" data-open="projects">Explore what I make '+icon('arrow')+'</button>';
   return '';
 }
@@ -77,11 +77,13 @@ function placePhoto(stop) {
   if (!photo) return '';
   return `<figure class="place-photo"><div class="photo-frame"><button class="place-photo-open" type="button" data-open="photo-${escapeHTML(stop.id)}" aria-label="Enlarge photo: ${escapeHTML(photo.caption)}"><img src="${escapeHTML(photo.path)}" width="${photo.width}" height="${photo.height}" alt="${escapeHTML(photo.alt)}" loading="lazy" decoding="async" style="${photo.position ? `object-position:${escapeHTML(photo.position)};` : ''}${photo.preserveFrame ? `aspect-ratio:${photo.width}/${photo.height};` : ''}"><span class="photo-enlarge" aria-hidden="true">${icon('external')}</span></button>${photoInfo(photo, stop.id)}</div></figure>`;
 }
+const majorStops = stops.filter(stop => !stop.period || stop.period === stop.id);
 function renderStep(stop, i) {
-  if (stop.type === 'intro') return `<section class="journey-step step-hero" id="${stop.id}" data-id="${stop.id}" data-index="${i}" aria-labelledby="title-${stop.id}"><div class="story-card hero-card"><h1 class="hero-title" id="title-${stop.id}">Life is an<br><em>adventure.</em></h1><p class="hero-description">I’m Lijie — exploring physics, code, and the places in between.</p><div class="hero-actions"><button class="primary-button" data-jump="hefei">Follow the journey ${icon('arrow')}</button><a class="text-link" href="#ornl" data-jump="ornl">What I’m doing now ${icon('external')}</a></div></div></section>`;
+  const chapterNumber = majorStops.findIndex(chapter => chapter.id === (stop.period || stop.id));
+  if (stop.type === 'intro') return `<section class="journey-step step-hero" id="${stop.id}" data-period="${stop.period || ''}" data-id="${stop.id}" data-index="${i}" aria-labelledby="title-${stop.id}"><div class="story-card hero-card"><h1 class="hero-title" id="title-${stop.id}">Life is an<br><em>adventure.</em></h1><p class="hero-description">I’m Lijie — exploring physics, code, and the places in between.</p><div class="hero-actions"><button class="primary-button" data-jump="hefei">Follow the journey ${icon('arrow')}</button><a class="text-link" href="#ornl" data-jump="ornl">What I’m doing now ${icon('external')}</a></div></div></section>`;
   const travel = stop.type === 'travel';
   const endpoints = stop.id === 'flight' ? ['Hefei', 'Providence'] : stop.id === 'drive-nyc' ? ['Providence', 'Goldman Sachs, NYC'] : ['Goldman Sachs, NYC', 'Oak Ridge National Laboratory'];
-  return `<section class="journey-step ${travel ? 'step-travel' : ''} ${stop.type === 'outro' ? 'step-outro' : ''} step-${stop.id}" id="${stop.id}" data-id="${stop.id}" data-index="${i}" aria-labelledby="title-${stop.id}"><div class="story-card"><p class="step-eyebrow"><span class="step-number">${String(i).padStart(2, '0')} / ${String(stops.length - 1).padStart(2, '0')}</span><span>${escapeHTML((stop.eyebrow || stop.type).replace(/^\d+\s*\/\s*/, ''))}</span></p><p class="step-location">${icon('pin')}<span>${escapeHTML(stop.label)}</span><span class="step-date">${escapeHTML(stop.date)}</span></p><h2 class="step-title" id="title-${stop.id}">${escapeHTML(stop.title)}</h2>${placePhoto(stop)}${travel ? `<div class="travel-route"><span>${endpoints[0]}</span><span class="travel-line">${icon(stop.id === 'flight' ? 'plane' : 'car')}</span><span>${endpoints[1]}</span></div>` : ''}<p class="step-copy">${escapeHTML(stop.body)}</p>${stop.secondary ? `<p class="step-secondary">${escapeHTML(stop.secondary)}</p>` : ''}<div class="step-details">${inlineWork(stop)}</div><div class="step-actions">${actions(stop)}</div></div></section>`;
+  return `<section class="journey-step ${travel ? 'step-travel' : ''} ${stop.interlude ? 'step-interlude' : ''} ${stop.type === 'outro' ? 'step-outro' : ''} step-${stop.id}" id="${stop.id}" data-period="${stop.period || ''}" data-id="${stop.id}" data-index="${i}" aria-labelledby="title-${stop.id}"><div class="story-card"><p class="step-eyebrow"><span class="step-number">${String(chapterNumber).padStart(2, '0')} / ${String(majorStops.length - 1).padStart(2, '0')}</span><span>${escapeHTML((stop.eyebrow || stop.type).replace(/^\d+\s*\/\s*/, ''))}</span></p><p class="step-location">${icon('pin')}<span>${escapeHTML(stop.label)}</span><span class="step-date">${escapeHTML(stop.date)}</span></p><h2 class="step-title" id="title-${stop.id}">${escapeHTML(stop.title)}</h2>${placePhoto(stop)}${travel ? `<div class="travel-route"><span>${endpoints[0]}</span><span class="travel-line">${icon(stop.id === 'flight' ? 'plane' : 'car')}</span><span>${endpoints[1]}</span></div>` : ''}<p class="step-copy">${escapeHTML(stop.body)}</p>${stop.secondary ? `<p class="step-secondary">${escapeHTML(stop.secondary)}</p>` : ''}<div class="step-details">${inlineWork(stop)}</div><div class="step-actions">${actions(stop)}</div></div></section>`;
 }
 $('#journey-steps').innerHTML = stops.map(renderStep).join('');
 setupPhotoInfo($('#journey-steps'));
@@ -106,7 +108,7 @@ function measure() {
     const top = section.getBoundingClientRect().top + scrollY;
     const card = section.querySelector('.story-card');
     const cardTop = card.getBoundingClientRect().top + scrollY;
-    const arrive = Math.max(0, Math.min(top + section.offsetHeight * .45 - innerHeight * .48, cardTop - innerHeight * (mobile ? .55 : .22)));
+    const arrive = Math.max(0, Math.min(top + section.offsetHeight * .45 - innerHeight * .48, cardTop - innerHeight * (mobile ? (section.dataset.period ? .65 : .55) : .22)));
     const hold = Math.max(arrive, cardTop + card.offsetHeight - innerHeight * (mobile ? .75 : .68));
     return { arrive, hold };
   });
@@ -145,6 +147,17 @@ function updateJourney() {
     document.querySelectorAll('#chapter-nav [data-jump]').forEach(link => {
       if (link.dataset.jump === navIndex) link.setAttribute('aria-current', 'step'); else link.removeAttribute('aria-current');
     });
+    const period = stops[stopIndex.get(stop.period)];
+    const periodContext = $('#period-context');
+    periodContext.hidden = !period;
+    document.body.dataset.period = period?.id || '';
+    if (period) {
+      $('#period-name').innerHTML = `${escapeHTML(period.label)}${period.periodKind ? `<span class="period-kind"> · ${escapeHTML(period.periodKind)}</span>` : ''}`;
+      $('#period-dates').textContent = period.date;
+      $('#period-events').innerHTML = stops.filter(item => item.period === period.id && item.periodNav !== false).map(item => `<a href="#${item.id}" data-jump="${item.id}"${item.id === (stop.periodEvent || stop.id) ? ' aria-current="step"' : ''}>${escapeHTML(item.eventLabel || item.label)}</a>`).join('');
+      const activeEvent = $('#period-events [aria-current]');
+      if (activeEvent) $('#period-events').scrollLeft = activeEvent.offsetLeft - $('#period-events').offsetLeft - ($('#period-events').clientWidth - activeEvent.offsetWidth) / 2;
+    }
     $('#travel-label').textContent = stop.type === 'travel' ? (stop.route?.mode === 'flight' ? 'ACROSS THE WORLD' : 'ON THE ROAD') : stop.id === 'intro' ? 'A STORY TOLD IN PLACES' : stop.date;
   }
   map?.setProgress(reducedMotion ? index : position, { reducedMotion });
@@ -152,6 +165,7 @@ function updateJourney() {
 function schedule() { if (frame === null) frame = requestAnimationFrame(updateJourney); }
 window.addEventListener('scroll', schedule, { passive: true });
 window.addEventListener('resize', measure, { passive: true });
+new ResizeObserver(() => document.documentElement.style.setProperty('--period-top', `${$('.site-header').getBoundingClientRect().bottom + 14}px`)).observe($('.site-header'));
 new ResizeObserver(measure).observe($('#journey-steps'));
 document.fonts?.ready.then(() => {
   measure();
@@ -187,7 +201,7 @@ function renderModal(id) {
     category.textContent = 'A PLACE ALONG THE WAY';
     content.innerHTML = `<h2 id="story-title" class="story-title">${escapeHTML(stop.label)}</h2><figure class="photo-view"><div class="photo-frame"><img src="${escapeHTML(photo.path)}" width="${photo.width}" height="${photo.height}" alt="${escapeHTML(photo.alt)}">${photoInfo(photo, 'viewer-' + stopId)}</div></figure>`;
   } else if (id === 'projects') {
-    category.textContent = 'THE WORKSHOP / 8 EXPERIMENTS';
+    category.textContent = 'APPS / TOOLS, LEARNING & PLAY';
     content.innerHTML = `<h2 id="story-title" class="story-title">Made along the way.</h2><p class="story-body">A collection of useful tools, learning spaces, and things made just for the fun of it.</p>${projects.map(projectEntry).join('')}`;
   } else if (id.startsWith('research')) {
     const stage = id.startsWith('research-') ? id.slice('research-'.length) : null;
@@ -245,7 +259,7 @@ function updateMotion() {
 motionQuery.addEventListener('change', event => { reducedMotion = event.matches; updateMotion(); });
 updateMotion();
 // Keep text and direct links available even if WebGL or the mapping module fails.
-import('./world.js?v=resize-1').then(({ createWorld }) => {
+import('./world.js?v=cpho-1').then(({ createWorld }) => {
   map = createWorld({
     container: $('#scene'), stops,
     onReady: ({ fallback = false, local = false } = {}) => {

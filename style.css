@@ -545,3 +545,31 @@ body { font-size: var(--type-reading); }
 @media (max-width: 760px) {
   #scene .journey-place-marker.is-route-end .place-label { max-width: 130px; }
 }
+
+/* A life period stays in view while a short visit changes the geography. */
+.period-context { position: absolute; top: var(--period-top, 115px); left: 5%; z-index: 4; max-width: calc(100% - var(--story-column-width) - var(--story-side-inset) - 7%); padding: 12px 16px; background: var(--paper); border: 1px solid var(--border); border-left: 3px solid var(--tertiary); font-size: var(--type-reading); line-height: 1.5; }
+.period-context[hidden] { display: none; }
+.period-heading { display: flex; flex-direction: column; gap: 1px; }
+.period-heading strong { font-weight: 650; color: var(--ink); }
+.period-heading span { color: var(--muted); }
+#period-events { display: flex; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; overscroll-behavior-x: contain; gap: 6px 18px; margin-top: 9px; }
+#period-events a { flex-shrink: 0; white-space: nowrap; min-height: 32px; display: inline-flex; align-items: center; color: var(--muted); border-bottom: 2px solid transparent; }
+#period-events a[aria-current] { color: var(--ink); border-bottom-color: var(--tertiary); font-weight: 650; }
+body[data-period]:not([data-period='']) #travel-label { display: none; }
+#scene .journey-place-marker.is-home-base:not(.is-current) .place-label { display: block; }
+#scene .journey-place-marker.is-home-base .place-dot { background: #fffffe; border-color: #3da9fc; }
+#scene .journey-traveler.is-visiting { width: 40px; height: 40px; }
+#scene .is-visiting .traveler-person { inset: 0; width: 40px; height: 40px; }
+#scene .is-visiting .traveler-vehicle { display: none; }
+@media (max-width: 760px) {
+  .period-context { left: 5%; max-width: 90%; padding: 8px 12px; }
+  .period-heading { flex-direction: row; flex-wrap: wrap; gap: 0 12px; }
+  #period-events { gap: 4px 14px; margin-top: 3px; }
+}
+
+@media (max-width: 380px) {
+  .period-kind { display: none; }
+}
+
+.step-interlude { min-height: 90svh; }
+@media (max-width: 760px) { .step-interlude { min-height: 100svh; } }

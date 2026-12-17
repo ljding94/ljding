@@ -96,3 +96,35 @@ Images are served locally as WebP or the original user-supplied PNG. The informa
 - Identification: The photograph shows the distinctive curved administration tower bearing 合肥八中, matching the Kuanghe campus tower and track visible in historical school photographs. The official report identifies Hefei No.8 school and was published before the Yunhe campus opened in autumn 2024.
 
 The ORNL image depicts the Spallation Neutron Source, while the map uses the main-campus reference point. Campus photographs illustrate the place rather than claiming to be personal photographs taken during the years shown in the timeline.
+
+
+## Harvard University (`harvard.webp`)
+
+- Subject: Widener Library, Harvard University, Cambridge, Massachusetts. This is a campus photograph, not a photograph of Lijie's internship or laboratory.
+- Photographer: John Phelan; the current Commons version includes corrections by EEng.
+- Source: https://commons.wikimedia.org/wiki/File:Widener_Library,_Harvard_University,_Cambridge_MA.jpg
+- Original: https://upload.wikimedia.org/wikipedia/commons/2/22/Widener_Library,_Harvard_University,_Cambridge_MA.jpg
+- License: CC BY 3.0 — https://creativecommons.org/licenses/by/3.0/
+- Photograph date: September 25, 2011, as recorded on the source page.
+- Changes: Resized to 1200 × 764 and converted to WebP from the current Commons version; no additional cropping or compositing.
+
+## KAUST (`kaust.webp`)
+
+- Subject: KAUST administrative building, Thuwal, Saudi Arabia. This is a campus photograph, not a photograph of Lijie's visit or laboratory.
+- Photographer: Arbitrarily0.
+- Source: https://commons.wikimedia.org/wiki/File:KAUST_administrative_building.jpg
+- Original: https://upload.wikimedia.org/wikipedia/commons/2/27/KAUST_administrative_building.jpg
+- License: CC BY-SA 3.0 — https://creativecommons.org/licenses/by-sa/3.0/
+- Photograph date: January 19, 2013, as recorded on the source page.
+- Changes: Resized to 1200 × 718 and converted to WebP; no cropping or compositing. This derivative remains under CC BY-SA 3.0.
+
+
+## Jilin City / CPhO (`jilin.webp`)
+
+- Subject: Songhua River waterfront in Jilin City, Jilin Province. A city reference photo, not a CPhO event or venue photograph.
+- Photographer: H2v5o68z, as credited on the Commons file page.
+- Source: https://commons.wikimedia.org/wiki/File:Songhua_River_in_Jilin_City_2.jpg
+- Original: https://upload.wikimedia.org/wikipedia/commons/c/c0/Songhua_River_in_Jilin_City_2.jpg
+- License: CC0 1.0 — https://creativecommons.org/publicdomain/zero/1.0/
+- Photograph date: April 30, 2026. This is not the date of Lijie's school trip.
+- Changes: Resized to 1200 × 900 and converted to WebP; no crop or compositing.

@@ -19,7 +19,11 @@ An editable starting point for expanding the homepage, based on the current time
 | 1999–2006 | 瑶海实验小学 |
 | 2006–2010 | Hefei No. 42 Middle School · 合肥市第四十二中学 |
 | 2010–2013 | Hefei No. 8 High School · 合肥市第八中学 |
+| Third year of high school | CPhO final, Jilin City · during Hefei No. 8 |
 | 2013–2017 | University of Science and Technology of China · 中国科学技术大学 |
+| Summer 2015 | CUPT, Changsha · during USTC |
+| Summer 2016 | Harvard summer research internship · during USTC |
+| Final semester, 2017 | KAUST, Saudi Arabia · during USTC |
 | 2017 | Move from Hefei to Providence |
 | 2017–2022 | Brown University |
 | 2022 | Move from Providence to New York City |
@@ -83,12 +87,28 @@ An editable starting point for expanding the homepage, based on the current time
 
 **Current website story**
 
-> I attended Hefei No. 8 High School before going on to study physics at USTC. The next destination was still in my hometown.
+> I attended Hefei No. 8 High School in my hometown, before going on to study physics at USTC.
 
 **Details to add**
 
 - [ ] Add physics interests, competitions, clubs, or teachers who influenced you.
 - [ ] Add how you chose USTC and Applied Physics.
+
+### Third year of high school — CPhO final in Jilin City
+
+- **Part of:** Hefei No. 8 High School, 2010–2013.
+- **Website event:** `cpho`, followed by `high-return` before the USTC chapter.
+- **Place:** 吉林市 · Jilin City, Jilin Province, China.
+- **What happened:** In my third year of high school, I went to Jilin City for the CPhO final.
+- **Current photograph:** [Songhua River in Jilin City](./file/places/jilin.webp), a city reference photo.
+- **Map sequence:** Hefei No. 8 → Jilin City → back to Hefei, with the high-school period visible throughout.
+
+**Details to add**
+
+- [ ] Add the exact competition year and dates.
+- [ ] Add the venue, competition round, and any result you want to share.
+- [ ] Add a favorite problem, teacher, teammate, or memory from the trip.
+- [ ] Add a personal photograph or event link.
 
 ## 2013–2017 — University of Science and Technology of China · 中国科学技术大学
 
@@ -101,7 +121,55 @@ An editable starting point for expanding the homepage, based on the current time
 
 **Current website story**
 
-> At the University of Science and Technology of China, I studied Applied Physics. My undergraduate thesis explored irreversible Monte Carlo algorithms.
+> At the University of Science and Technology of China, I studied Applied Physics. My undergraduate years began here in Hefei, with new questions and a wider world to explore.
+
+### Summer 2015 — CUPT in Changsha
+
+- **Part of:** USTC undergraduate years, 2013–2017.
+- **Website event:** `cupt`, followed by the short return to campus, `ustc-after-cupt`.
+- **Place:** 长沙 · Changsha, Hunan, China.
+- **What happened:** In summer 2015, my second summer at USTC, I went to Changsha for CUPT.
+- **Map sequence:** Hefei / USTC → Changsha → back to USTC; the USTC period stays visible throughout.
+
+**Details to add**
+
+- [ ] Add the month and full event name.
+- [ ] Add the host university or venue, your team, and your role.
+- [ ] Add a favorite problem, presentation, result, or memorable moment.
+- [ ] Add a personal photo or event link.
+
+### Summer 2016 — Summer research internship at Harvard University
+
+- **Part of:** USTC undergraduate years, 2013–2017; summer of the third year.
+- **Website event:** `harvard`, followed by `ustc-after-harvard`.
+- **Place:** Harvard University, Cambridge, Massachusetts, United States.
+- **What happened:** I went to Harvard University for a summer research internship.
+- **Current photograph:** [Widener Library](./file/places/harvard.webp).
+
+**Details to add**
+
+- [ ] Add the internship dates, lab, advisor, and collaborators.
+- [ ] Add the research question, what you worked on, and any outcomes.
+- [ ] Add a memory, personal photo, or project link.
+
+### Final semester, 2017 — KAUST in Saudi Arabia
+
+- **Part of:** The final semester of the USTC undergraduate degree.
+- **Website event:** `kaust`, followed by `ustc-research`.
+- **Place:** King Abdullah University of Science and Technology (KAUST), Thuwal, Saudi Arabia.
+- **What happened:** In my final undergraduate semester in 2017, I went to KAUST.
+- **Current photograph:** [KAUST administrative building](./file/places/kaust.webp).
+
+**Details to add**
+
+- [ ] Add the dates and purpose of the visit.
+- [ ] Add the lab, advisor, collaborators, or research work you want to include.
+- [ ] Add a memory, personal photo, or relevant publication/project link.
+
+### 2017 — Completing USTC and undergraduate research
+
+- **Website chapter:** `ustc-research` (within the USTC period).
+- **Current website story:** I completed my undergraduate studies at USTC in 2017. My thesis explored irreversible Monte Carlo algorithms.
 
 **Research already on the website (3 works)**
 

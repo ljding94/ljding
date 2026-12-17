@@ -73,3 +73,25 @@ The 2026-12-16 rebuild uses nine extracts. Bounds are WGS84 `[west, south, east,
 The extracts total 9,456,541 bytes of JSON (about 9.46 MB), or 2,212,546 bytes with gzip (about 2.21 MB). They are fetched progressively near the current story chapter, not all as initial page assets. The recorded source snapshot is `20261214_190122_pt`; it used 270 source tiles totalling 27,199,451 bytes before compilation. Rebuilding may use a newer upstream snapshot and produce different output sizes.
 
 Coverage planning used 371 full-canvas camera samples across seven viewport sizes, including mobile, desktop, and ultrawide layouts. The samples are recorded in `work/atlas-frustums.json`; the manifest records this coverage basis. Review verified 210 camera states at zoom 8 or above across viewport widths from 320 to 2560 pixels, with sampled map-surface points covered by active local atlas layers. Detailed regions are displayed only when their geographic bounds contain the current full map surface, while larger context extracts supply the surrounding geography. If camera zoom, pitch, padding, route geometry, or supported viewport limits change, regenerate camera samples and review coverage instead of relying on these bounds indefinitely.
+
+
+## USTC undergraduate detours
+
+The author supplied three events during the 2013–2017 USTC period: CUPT in Changsha in summer 2015; a Harvard University summer research internship in summer 2016 (the third undergraduate summer); and a visit to KAUST in Saudi Arabia during the final semester in 2017. No advisors, labs, precise dates, results, or KAUST appointment title have been inferred. These are sub-events of USTC, not additional degree programs. The three USTC publications appear once, after the final return / completion chapter; institutional assignments are unchanged.
+
+The animation shows a return to the USTC home base between visits and before Brown. These are narrative connections, not verified airports, routes, or dated return journeys. International legs use great-circle flight animations. The Changsha connection uses a schematic line and portrait without an assumed transport mode.
+
+- Changsha: city-level WGS84 `[112.93, 28.23]`, from the [UNGEGN city dashboard](https://ungegn.un.org/dashboard/cities/details?id=1944), whose source is the China Institute of Toponymy. No CUPT venue is claimed. The camera fits Changsha and the USTC home base together.
+- Harvard: Harvard Yard campus reference `[-71.1167, 42.3744]`; [Harvard's campus tour](https://seas.harvard.edu/tour/cambridge/1/harvard-yard) identifies Harvard Yard as the campus's historic center, and the [Widener Library photograph's Commons page](https://commons.wikimedia.org/wiki/File:Widener_Library,_Harvard_University,_Cambridge_MA.jpg) records coordinates nearby. The pin is a campus reference, not an internship lab.
+- KAUST: campus reference `[39.11047, 22.312602]`, from the [university's geographic entry](https://en.wikipedia.org/wiki/King_Abdullah_University_of_Science_and_Technology); [KAUST's official location page](https://admissions.kaust.edu.sa/about-kaust/kausts-location) confirms Thuwal on the Red Sea. No specific lab is claimed.
+
+`china-context` covers `[85, -5, 145, 60]` at source z5 for the full browser view during the Changsha excursion. `harvard` adds a campus/city extract with z14 detail around Harvard Yard; existing `northeast` and `southeast` context is reused for its approach. `kaust` adds campus detail; `red-sea-context` covers `[20, -5, 65, 45]` at source z5 for the approach. Existing Hefei detail is reused for returns. The full-canvas containment checks continue to govern opaque fills. Current source snapshots, byte counts, and provenance are recorded in `atlas/manifest.json`.
+
+
+## High-school CPhO detour
+
+The author supplied a trip to Jilin City in Jilin Province for the CPhO final during the third year at Hefei No. 8 High School. The event belongs to the 2010–2013 high-school period. The UI says “Third year”; no precise calendar year, competition edition, award, venue, or travel mode is inferred.
+
+The WGS84 city reference `[126.55, 43.85]` comes from the [UNGEGN Jilin city entry](https://ungegn.un.org/dashboard/cities/details?id=2136), whose source is the China Institute of Toponymy. The marker represents Jilin City, not Changchun or the province as a whole. The existing `china-context` extract covers the regional journey; `jilin` adds water and roads around the city for arrival. A schematic connection moves the portrait between Hefei and Jilin, then returns to Hefei for the transition to USTC. No exact itinerary is claimed.
+
+The city photograph is a 2026 Songhua River reference, with its actual photograph date and credits in the image's information control. It does not depict the CPhO event. Additional personal details belong in `TIMELINE.md`.

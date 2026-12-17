@@ -1,5 +1,50 @@
 // Real location photographs and their source credits. See file/places/README.md.
 export const placePhotos = {
+  "cpho": {
+    "path": "./file/places/jilin.webp",
+    "alt": "The Songhua River waterfront in Jilin City, with boats, a promenade, and city buildings under a blue sky.",
+    "caption": "Songhua River · Jilin City, Jilin Province · April 2026",
+    "author": "H2v5o68z",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Songhua_River_in_Jilin_City_2.jpg",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Songhua_River_in_Jilin_City_2.jpg",
+    "width": 1200,
+    "height": 900,
+    "date": "2026-04-30",
+    "changes": "Resized and converted to WebP; no crop or compositing.",
+    "preserveFrame": true
+  },
+  "harvard": {
+    "path": "./file/places/harvard.webp",
+    "alt": "The columned facade and steps of Widener Library at Harvard University in Cambridge, Massachusetts.",
+    "caption": "Widener Library · Harvard University, Cambridge, Massachusetts · September 2011",
+    "author": "John Phelan; source image corrections by EEng",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Widener_Library,_Harvard_University,_Cambridge_MA.jpg",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/22/Widener_Library,_Harvard_University,_Cambridge_MA.jpg",
+    "width": 1200,
+    "height": 764,
+    "date": "2011-09-25",
+    "changes": "Resized and converted to WebP from the current Commons version; no additional cropping or compositing.",
+    "preserveFrame": true
+  },
+  "kaust": {
+    "path": "./file/places/kaust.webp",
+    "alt": "KAUST campus administrative building with shaded walkways and palm trees beneath a blue sky.",
+    "caption": "Administrative building · KAUST, Thuwal, Saudi Arabia · January 2013",
+    "author": "Arbitrarily0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:KAUST_administrative_building.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/27/KAUST_administrative_building.jpg",
+    "width": 1200,
+    "height": 718,
+    "date": "2013-01-19",
+    "changes": "Resized and converted to WebP; no cropping or compositing. This derivative remains under CC BY-SA 3.0.",
+    "preserveFrame": true
+  },
   "hefei": {
     "path": "./file/places/hefei-swan-lake.webp",
     "alt": "Hefei skyline across Swan Lake, Anhui, China",

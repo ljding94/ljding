@@ -28,6 +28,7 @@ file/publications/pdf/*
 # Keep reproducible content tools and provenance; omit visual review artifacts.
 work/*
 !work/build-atlas.py
+!work/build-blog.py
 !work/build-publications.py
 !work/build-publication-page.mjs
 !work/geography-notes.md

@@ -1,11 +1,39 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-16T20:17:51.562248+00:00",
+  "generatedAt": "2026-12-17T16:34:21.629727+00:00",
   "attribution": {
     "text": "© OpenStreetMap contributors · OpenMapTiles · OpenFreeMap",
     "url": "https://www.openstreetmap.org/copyright"
   },
   "regions": [
+    {
+      "id": "china-context",
+      "url": "./atlas/china-context.geojson",
+      "stops": [
+        "high",
+        "cpho",
+        "high-return",
+        "ustc",
+        "cupt",
+        "ustc-after-cupt",
+        "harvard",
+        "ustc-after-harvard",
+        "kaust",
+        "ustc-research"
+      ],
+      "bounds": [
+        85,
+        -5,
+        145,
+        60
+      ],
+      "minzoom": 3,
+      "featureCount": 171,
+      "bytes": 1191641,
+      "gzipBytes": 324963,
+      "lod": "context",
+      "priority": -10
+    },
     {
       "id": "hefei-context",
       "url": "./atlas/hefei-context.geojson",
@@ -14,7 +42,11 @@
         "elementary",
         "middle",
         "high",
-        "ustc"
+        "high-return",
+        "ustc",
+        "ustc-after-cupt",
+        "ustc-after-harvard",
+        "ustc-research"
       ],
       "bounds": [
         113,
@@ -37,7 +69,11 @@
         "elementary",
         "middle",
         "high",
-        "ustc"
+        "high-return",
+        "ustc",
+        "ustc-after-cupt",
+        "ustc-after-harvard",
+        "ustc-research"
       ],
       "bounds": [
         116.8,
@@ -60,7 +96,11 @@
         "elementary",
         "middle",
         "high",
-        "ustc"
+        "high-return",
+        "ustc",
+        "ustc-after-cupt",
+        "ustc-after-harvard",
+        "ustc-research"
       ],
       "bounds": [
         117.12,
@@ -74,6 +114,83 @@
       "gzipBytes": 214083,
       "lod": "detail",
       "priority": 20
+    },
+    {
+      "id": "jilin",
+      "url": "./atlas/jilin.geojson",
+      "stops": [
+        "cpho"
+      ],
+      "bounds": [
+        125.8,
+        43.2,
+        127.6,
+        44.6
+      ],
+      "minzoom": 8,
+      "featureCount": 7,
+      "bytes": 540436,
+      "gzipBytes": 130296,
+      "lod": "context",
+      "priority": 10
+    },
+    {
+      "id": "harvard",
+      "url": "./atlas/harvard.geojson",
+      "stops": [
+        "harvard"
+      ],
+      "bounds": [
+        -71.23,
+        42.29,
+        -71.01,
+        42.46
+      ],
+      "minzoom": 12,
+      "featureCount": 181,
+      "bytes": 1457159,
+      "gzipBytes": 308808,
+      "lod": "detail",
+      "priority": 20
+    },
+    {
+      "id": "kaust",
+      "url": "./atlas/kaust.geojson",
+      "stops": [
+        "kaust"
+      ],
+      "bounds": [
+        38.95,
+        22.15,
+        39.35,
+        22.5
+      ],
+      "minzoom": 11.5,
+      "featureCount": 23,
+      "bytes": 368204,
+      "gzipBytes": 78134,
+      "lod": "detail",
+      "priority": 20
+    },
+    {
+      "id": "red-sea-context",
+      "url": "./atlas/red-sea-context.geojson",
+      "stops": [
+        "kaust",
+        "ustc-research"
+      ],
+      "bounds": [
+        20,
+        -5,
+        65,
+        45
+      ],
+      "minzoom": 3,
+      "featureCount": 4,
+      "bytes": 584100,
+      "gzipBytes": 157045,
+      "lod": "context",
+      "priority": -10
     },
     {
       "id": "brown",
@@ -158,6 +275,7 @@
       "id": "northeast",
       "url": "./atlas/northeast.geojson",
       "stops": [
+        "harvard",
         "brown",
         "drive-nyc",
         "finance",
@@ -180,6 +298,7 @@
       "id": "southeast",
       "url": "./atlas/southeast.geojson",
       "stops": [
+        "harvard",
         "flight",
         "brown",
         "drive-nyc",
@@ -212,11 +331,11 @@
       "schema": "OpenMapTiles",
       "license": "Open Database License (ODbL) 1.0",
       "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
-      "tileCount": 270,
-      "sourceTileBytes": 27199451,
-      "coverageBasis": "work/atlas-frustums.json: 371 full-canvas camera samples across 7 viewports, positions 0..13 at 0.25 intervals; detailed sources are conditional on full-canvas containment",
-      "downloadBytesThisRun": 0,
-      "requestsThisRun": 0,
+      "tileCount": 423,
+      "sourceTileBytes": 50129297,
+      "coverageBasis": "Original extracts follow 371 full-canvas camera samples across 7 viewports; Added extracts cover the high-school CPhO visit to Jilin City and USTC excursions to Changsha, Harvard, and KAUST. Detailed sources are conditional on full-canvas containment; see work/geography-notes.md.",
+      "downloadBytesThisRun": 1176476,
+      "requestsThisRun": 42,
       "coordinateSystem": "WGS84 longitude,latitude",
       "layers": [
         "water",

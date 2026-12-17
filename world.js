@@ -120,7 +120,10 @@ export function createWorld({ container, stops = [], onReady = () => {}, onError
   let geoSourceReady = false;
   const markerItems = [];
   const abort = new AbortController();
-  const routeStops = stops.map((stop, index) => ({ ...stop, index })).filter(stop => stop.type === 'travel' || stop.route);
+  const routeStops = stops.flatMap((stop, index) => {
+    if (stop.connection && index > 0) return [{ ...stop, id: `${stop.id}-visit`, index: index - .5, fromIndex: index - 1, toIndex: index, route: stop.connection }];
+    return stop.type === 'travel' || stop.route ? [{ ...stop, index, fromIndex: index - 1, toIndex: index + 1 }] : [];
+  });
   const routes = routeStops.map(stop => {
     let coordinates = stop.route?.coordinates;
     const mode = stop.route?.mode ?? (String(stop.id).includes('flight') ? 'flight' : 'drive');
@@ -222,9 +225,10 @@ export function createWorld({ container, stops = [], onReady = () => {}, onError
   measureReadingInset();
   function focusPadding(stop) {
     const width = container.clientWidth, height = container.clientHeight;
+    const periodBottom = stop.period ? (document.getElementById('period-context')?.getBoundingClientRect().bottom || 170) + 20 : 0;
     return compactLayout.matches
-      ? { left: 18, right: 18, top: 132, bottom: height * .45 }
-      : { left: stop.type === 'intro' ? width * .37 : 28, right: stop.type === 'intro' ? 28 : readingInset, top: 80, bottom: 70 };
+      ? { left: 18, right: 18, top: Math.max(132, periodBottom), bottom: height * (stop.period ? .4 : .45) }
+      : { left: stop.type === 'intro' ? width * .37 : 28, right: stop.type === 'intro' ? 28 : readingInset, top: Math.max(80, periodBottom), bottom: 70 };
   }
   function distanceAlong(route, amount) {
     const target = clamp(amount, 0, 1) * route.totalDistance;
@@ -235,15 +239,15 @@ export function createWorld({ container, stops = [], onReady = () => {}, onError
     return { index: i, point: [mix(route.coordinates[i][0], route.coordinates[i + 1][0], t), mix(route.coordinates[i][1], route.coordinates[i + 1][1], t)] };
   }
   function driveAt(value) {
-    const route = routes.find(r => r.mode === 'drive' && r.coordinates.length > 1 && Math.abs(value - r.index) <= 1.001);
+    const route = routes.find(r => ['drive', 'visit'].includes(r.mode) && r.coordinates.length > 1 && value >= r.fromIndex && value <= r.toIndex);
     if (!route) return null;
-    const phase = clamp((value - route.index + 1) / 2, 0, 1);
+    const phase = clamp((value - route.fromIndex) / (route.toIndex - route.fromIndex), 0, 1);
     return { route, phase, amount: ease(clamp((phase - .2) / .6, 0, 1)), stage: phase < .2 ? 'depart' : phase > .8 ? 'arrive' : 'travel' };
   }
   function flightAt(value) {
-    const route = routes.find(route => route.mode === 'flight' && Math.abs(value - route.index) < 1);
+    const route = routes.find(route => route.mode === 'flight' && value > route.fromIndex && value < route.toIndex);
     if (!route) return null;
-    const phase = clamp((value - route.index + 1) / 2, 0, 1);
+    const phase = clamp((value - route.fromIndex) / (route.toIndex - route.fromIndex), 0, 1);
     const movement = clamp((phase - .2) / .6, 0, 1);
     // Plane and camera share one progress function; scrolling backward retraces
     // the same geography rather than descending ahead of the traveler.
@@ -252,7 +256,7 @@ export function createWorld({ container, stops = [], onReady = () => {}, onError
   }
   function flightCamera(state) {
     const { route, phase, amount } = state;
-    const from = stops[route.index - 1], to = stops[route.index + 1];
+    const from = placeCamera(stops[route.fromIndex]), to = placeCamera(stops[route.toIndex]);
     const center = distanceAlong(route, amount).point;
     const overviewZoom = Math.min(route.zoom ?? .7, compactLayout.matches ? .3 : .8);
     const camera = { center, zoom: overviewZoom, pitch: 0, bearing: 0, padding: focusPadding(route) };
@@ -293,20 +297,25 @@ export function createWorld({ container, stops = [], onReady = () => {}, onError
     driveFits.set(key, overview);
     return overview;
   }
+  function placeCamera(stop) {
+    const home = stop.frameWith && stops.find(item => item.id === stop.frameWith);
+    if (home) return driveOverview({ ...stop, id: `frame-${stop.id}`, coordinates: [home.coords, stop.coords] });
+    return { center: stop.coords, zoom: stop.zoom ?? 10, pitch: stop.pitch ?? 0, bearing: stop.bearing ?? 0, padding: focusPadding(stop) };
+  }
   function driveCamera(state) {
     const { route, phase } = state;
-    const from = stops[route.index - 1], to = stops[route.index + 1];
+    const from = placeCamera(stops[route.fromIndex]), to = placeCamera(stops[route.toIndex]);
     const overview = driveOverview(route);
     const interpolateCenter = (a, b, t) => [mix(a[0], b[0], t), mix(a[1], b[1], t)];
     if (phase < .2) {
       const zoomT = ease(clamp(phase / .12, 0, 1));
       const panT = ease(clamp((phase - .10) / .10, 0, 1));
-      return { ...overview, center: interpolateCenter(from.coords, overview.center, panT), zoom: mix(from.zoom, overview.zoom, zoomT), pitch: mix(from.pitch ?? 0, 0, zoomT), bearing: angularMix(from.bearing ?? 0, 0, zoomT) };
+      return { ...overview, center: interpolateCenter(from.center, overview.center, panT), zoom: mix(from.zoom, overview.zoom, zoomT), pitch: mix(from.pitch ?? 0, 0, zoomT), bearing: angularMix(from.bearing ?? 0, 0, zoomT) };
     }
     if (phase > .8) {
       const panT = ease(clamp((phase - .8) / .1, 0, 1));
       const zoomT = ease(clamp((phase - .9) / .1, 0, 1));
-      return { ...overview, center: interpolateCenter(overview.center, to.coords, panT), zoom: mix(overview.zoom, to.zoom, zoomT), pitch: mix(0, to.pitch ?? 0, zoomT), bearing: angularMix(0, to.bearing ?? 0, zoomT) };
+      return { ...overview, center: interpolateCenter(overview.center, to.center, panT), zoom: mix(overview.zoom, to.zoom, zoomT), pitch: mix(0, to.pitch ?? 0, zoomT), bearing: angularMix(0, to.bearing ?? 0, zoomT) };
     }
     return overview;
   }
@@ -336,11 +345,11 @@ export function createWorld({ container, stops = [], onReady = () => {}, onError
     const flight = flightAt(value);
     if (flight) return flightCamera(flight);
     const lower = Math.floor(value), upper = Math.min(lower + 1, stops.length - 1);
-    const a = stops[lower], b = stops[upper];
+    const a = { ...stops[lower], ...placeCamera(stops[lower]) }, b = { ...stops[upper], ...placeCamera(stops[upper]) };
     const rawT = value - lower;
     let t = motionReduced ? (rawT < .5 ? 0 : 1) : ease(rawT);
     let centerT = t, zoomT = t;
-    const distance = Math.hypot(((b.coords[0] - a.coords[0] + 540) % 360) - 180, b.coords[1] - a.coords[1]);
+    const distance = Math.hypot(((b.center[0] - a.center[0] + 540) % 360) - 180, b.center[1] - a.center[1]);
     if (!motionReduced && distance > 25 && Math.abs((a.zoom ?? 10) - (b.zoom ?? 10)) > 5) {
       // Rise before traveling; arrive before descending. Avoid racing over streets.
       if ((a.zoom ?? 10) > (b.zoom ?? 10)) {
@@ -352,8 +361,8 @@ export function createWorld({ container, stops = [], onReady = () => {}, onError
       }
     }
     const center = distance > 40
-      ? greatCircle(a.coords, b.coords, centerT)
-      : [angularMix(a.coords[0], b.coords[0], centerT), mix(a.coords[1], b.coords[1], centerT)];
+      ? greatCircle(a.center, b.center, centerT)
+      : [angularMix(a.center[0], b.center[0], centerT), mix(a.center[1], b.center[1], centerT)];
     const paddingFor = focusPadding;
     const pa = paddingFor(a), pb = paddingFor(b);
     const padding = Object.fromEntries(Object.keys(pa).map(key => [key, mix(pa[key], pb[key], t)]));
@@ -375,10 +384,10 @@ export function createWorld({ container, stops = [], onReady = () => {}, onError
     const travel = drive ?? flight;
     const route = travel?.route;
     const amount = travel?.amount ?? 0;
-    const interior = route && position > route.index - 1 + .001 && position < route.index + 1 - .001;
+    const interior = route && position > route.fromIndex + .001 && position < route.toIndex - .001;
     const vehicleVisible = Boolean(interior && amount < 1 - 1e-6);
     let personIndex = active;
-    if (route && !vehicleVisible) personIndex = amount >= 1 - 1e-6 ? route.index + 1 : route.index - 1;
+    if (route && !vehicleVisible) personIndex = amount >= 1 - 1e-6 ? route.toIndex : route.fromIndex;
     const placePerson = !vehicleVisible ? markerItems.find(item => item.index === personIndex) : null;
     const personMode = vehicleVisible ? route.mode : placePerson ? 'place' : 'none';
     const personLocation = vehicleVisible ? route.id : placePerson?.stop.id ?? 'none';
@@ -399,10 +408,12 @@ export function createWorld({ container, stops = [], onReady = () => {}, onError
       const isCurrent = item.index === active;
       const isPerson = item === placePerson;
       const nearby = current.coords && Math.abs(item.stop.coords[0] - current.coords[0]) < .4 && Math.abs(item.stop.coords[1] - current.coords[1]) < .4;
-      const routeEnd = drive?.stage === 'travel' && Math.abs(item.index - drive.route.index) === 1;
+      const routeEnd = drive?.stage === 'travel' && [drive.route.fromIndex, drive.route.toIndex].includes(item.index);
+      const homeBase = current.frameWith === item.stop.id;
+      item.element.classList.toggle('is-home-base', homeBase);
       item.element.classList.toggle('is-route-end', routeEnd);
       item.element.classList.toggle('has-person', isPerson);
-      const show = isPerson || routeEnd || isCurrent || (zoom > 7 && zoom < 13.5 && nearby && current.type !== 'travel');
+      const show = homeBase || isPerson || routeEnd || isCurrent || (zoom > 7 && zoom < 13.5 && nearby && current.type !== 'travel');
       item.element.style.display = show ? '' : 'none';
       item.element.classList.toggle('is-current', isCurrent || isPerson);
     }
@@ -412,7 +423,9 @@ export function createWorld({ container, stops = [], onReady = () => {}, onError
       if (travelerMode !== route.mode) {
         travelerMode = route.mode;
         travelerElement.classList.toggle('is-driving', route.mode === 'drive');
-        if (route.mode === 'flight') travelerVehicle.innerHTML = '<svg viewBox="0 0 32 32" aria-hidden="true"><g transform="rotate(35 16 16)"><path d="M28 21v-3l-10-6V5a2 2 0 0 0-4 0v7L4 18v3l10-3v7l-3 2v2l5-1 5 1v-2l-3-2v-7Z" fill="#fffffe" stroke="#094067" stroke-width="1.3" stroke-linejoin="round"/><path d="M16 5v19" stroke="#3da9fc" stroke-width="2"/></g></svg>';
+        travelerElement.classList.toggle('is-visiting', route.mode === 'visit');
+        if (route.mode === 'visit') travelerVehicle.innerHTML = '';
+        else if (route.mode === 'flight') travelerVehicle.innerHTML = '<svg viewBox="0 0 32 32" aria-hidden="true"><g transform="rotate(35 16 16)"><path d="M28 21v-3l-10-6V5a2 2 0 0 0-4 0v7L4 18v3l10-3v7l-3 2v2l5-1 5 1v-2l-3-2v-7Z" fill="#fffffe" stroke="#094067" stroke-width="1.3" stroke-linejoin="round"/><path d="M16 5v19" stroke="#3da9fc" stroke-width="2"/></g></svg>';
         else travelerVehicle.innerHTML = '<svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="38" rx="19" ry="3" fill="#094067" opacity=".15"/><path d="m10 22 5-10h17l7 11v12H7V25z" fill="#3da9fc"/><path d="m17 15-4 8h21l-5-8z" fill="#d8eefe"/><path d="M23 15v8" stroke="#094067" stroke-width="2"/><path d="M7 26h32v7H7z" fill="#ef4565"/><path d="M8 30h5m20 0h5" stroke="#fffffe" stroke-width="3"/><circle cx="14" cy="35" r="5" fill="#094067"/><circle cx="33" cy="35" r="5" fill="#094067"/><circle cx="14" cy="35" r="2" fill="#90b4ce"/><circle cx="33" cy="35" r="2" fill="#90b4ce"/></svg>';
       }
       travelerElement.style.display = vehicleVisible ? '' : 'none';
@@ -637,7 +650,7 @@ export function createWorld({ container, stops = [], onReady = () => {}, onError
     const index = Math.round(position);
     if (index === lastPrefetchIndex) { pumpRegions(); return; }
     lastPrefetchIndex = index;
-    const nearby = new Set(stops.slice(Math.max(0, index - 2), index + 3).map(stop => stop.id));
+    const nearby = new Set(stops.slice(Math.max(0, index - 2), index + 3).flatMap(stop => [stop.id, stop.period].filter(Boolean)));
     // The hometown is prefetched while the opening globe is on screen.
     if (index < 3) nearby.add('hefei');
     for (const region of manifest.regions) {
@@ -653,7 +666,7 @@ export function createWorld({ container, stops = [], onReady = () => {}, onError
     });
     pumpRegions();
   }
-  const manifestURL = new URL('./atlas/manifest.json', import.meta.url);
+  const manifestURL = new URL('./atlas/manifest.json?v=cpho-1', import.meta.url);
   fetch(manifestURL.href, { signal: abort.signal })
     .then(response => { if (!response.ok) throw new Error(`Local atlas manifest: ${response.status}`); return response.json(); })
     .then(data => {
@@ -709,6 +722,8 @@ export function createWorld({ container, stops = [], onReady = () => {}, onError
   const observer = new ResizeObserver(() => { if (!destroyed) { measureReadingInset(); driveFits.clear(); lastCameraKey = ''; map.resize(); schedule(); } });
   observer.observe(container);
   if (readingCard) observer.observe(readingCard);
+  const periodContext = document.getElementById('period-context');
+  if (periodContext) observer.observe(periodContext);
   function onVisibility() { if (!document.hidden) schedule(); }
   document.addEventListener('visibilitychange', onVisibility);
 
